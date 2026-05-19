@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Icons — Partake</title>
+<style>
+  :root { --brand: #0050cf; --bg: #f5f7fb; --card: #fff; --text: #1f2a44; --muted: #6c7785; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); background: var(--bg); padding: 32px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p.sub { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+  h2 { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin: 36px 0 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .tile { background: var(--card); border: 1px solid #e3e7ef; border-radius: 8px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .preview { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; color: var(--brand); border-radius: 8px; }
+  .preview svg { max-width: 100%; max-height: 100%; display: block; }
+  /* Brand-blue tile for icons with white strokes baked in (otherwise they
+     would be invisible against the white card). */
+  .preview.on-dark { background: var(--brand); }
+  .name { font-size: 12px; color: var(--text); font-weight: 500; word-break: break-word; }
+  .file { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+  <h1>Partake — Icon library</h1>
+  <p class="sub">Self-contained SVG icons extracted from the prototype. Icons using <code>currentColor</code> pick up the surrounding text color; icons with baked colors render as-is. White-stroke CTAs are previewed on a brand-blue tile.</p>
+
+  <h2>Sidebar nav</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v3M10 15.5v3M3.5 10h-3M19.5 10h-3M5.05 5.05L2.93 2.93M17.07 17.07l-2.12-2.12M5.05 14.95l-2.12 2.12M17.07 2.93l-2.12 2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="name">Operations</div><div class="file">nav-operations.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 6V4.5A1.5 1.5 0 018.5 3h3A1.5 1.5 0 0113 4.5V6" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5h14" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="name">Facility Sales</div><div class="file">nav-facility-sales.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg></div><div class="name">Pools</div><div class="file">nav-pools.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><rect x="4" y="5" width="12" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="3" width="6" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 11.5l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Sale deals</div><div class="file">nav-sale-deals.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="5" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 5v10c0 1.1 2.7 2 6 2s6-.9 6-2V5" stroke="currentColor" stroke-width="1.5"/><path d="M4 10c0 1.1 2.7 2 6 2s6-.9 6-2" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="name">Product Catalog</div><div class="file">nav-product-catalog.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><path d="M5 3h10a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="name">Reference data</div><div class="file">nav-reference-data.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L4 4.5v5c0 3.5 2.5 6.5 6 8 3.5-1.5 6-4.5 6-8v-5l-6-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 10l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Regulatory reports</div><div class="file">nav-regulatory-reports.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><path d="M8.8 2.6l-.3 1.4a6 6 0 00-1.4.8L5.7 4.2 4.2 5.7l.6 1.4a6 6 0 00-.8 1.4l-1.4.3v2.4l1.4.3a6 6 0 00.8 1.4l-.6 1.4 1.5 1.5 1.4-.6a6 6 0 001.4.8l.3 1.4h2.4l.3-1.4a6 6 0 001.4-.8l1.4.6 1.5-1.5-.6-1.4a6 6 0 00.8-1.4l1.4-.3V8.8l-1.4-.3a6 6 0 00-.8-1.4l.6-1.4-1.5-1.5-1.4.6a6 6 0 00-1.4-.8l-.3-1.4H8.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="name">Configurations</div><div class="file">nav-configurations.svg</div></div>
+  </div>
+
+  <h2>Header / actions</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h8M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="name">Sidebar toggle</div><div class="file">header-sidebar-toggle.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.5-3.4 3.4-5.5 7-5.5s6.5 2.1 7 5.5" stroke-linecap="round"/></svg></div><div class="name">User (outlined)</div><div class="file">user-outlined.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M10 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Back arrow</div><div class="file">back-arrow.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="name">Plus</div><div class="file">plus.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="name">Plus (thin)</div><div class="file">plus-thin.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="name">Plus circle</div><div class="file">plus-circle.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="30" viewBox="0 0 16 12" fill="none"><path d="M8 1C4.5 1 1.5 4 1 6c.5 2 3.5 5 7 5s6.5-3 7-5c-.5-2-3.5-5-7-5z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6" r="2" fill="currentColor"/></svg></div><div class="name">Eye (view)</div><div class="file">eye-view.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M14 10v3a1 1 0 01-1 1H3a1 1 0 01-1-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 7l3 3 3-3M8 10V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Export / download</div><div class="file">export-download.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="36" height="36" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="name">Search</div><div class="file">search.svg</div></div>
+    <div class="tile"><div class="preview" style="color:#e24c4b"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M6 4V3a1 1 0 011-1h2a1 1 0 011 1v1M5 4l.5 9a1 1 0 001 1h3a1 1 0 001-1L11 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Delete</div><div class="file">delete-trash.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="name">X close</div><div class="file">x-close.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="name">X close (thin)</div><div class="file">x-close-thin.svg</div></div>
+  </div>
+
+  <h2>Overview cards</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview"><svg width="48" height="48" viewBox="0 0 28 28" fill="none"><path d="M3 12L14 5l11 7v1.5H3V12z" fill="#21AEDB"/><rect x="5" y="14" width="2.5" height="8" fill="#21AEDB"/><rect x="10" y="14" width="2.5" height="8" fill="#21AEDB"/><rect x="15.5" y="14" width="2.5" height="8" fill="#21AEDB"/><rect x="20.5" y="14" width="2.5" height="8" fill="#21AEDB"/><rect x="3" y="22.5" width="22" height="2" fill="#21AEDB"/></svg></div><div class="name">Total facilities</div><div class="file">overview-total-facilities.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="48" height="48" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="2" fill="#21AEDB"/><rect x="10" y="2.5" width="8" height="3.5" rx="1" fill="#1a8cb0"/><path d="M9.5 11h9M9.5 15h9M9.5 19h6" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div><div class="name">Total loans</div><div class="file">overview-total-loans.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="48" height="48" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="#55A629"/><g transform="translate(28,0) scale(-1,1)"><path d="M14 7v14M10.5 10h5a2.25 2.25 0 010 4.5h-3a2.25 2.25 0 000 4.5h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><div class="name">Outstanding balance</div><div class="file">overview-outstanding-balance.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="48" height="48" viewBox="0 0 28 28" fill="none"><path d="M14 3L26 24H2L14 3z" fill="#BF2F16"/><rect x="13" y="11" width="2" height="7" rx="1" fill="white"/><circle cx="14" cy="20.5" r="1.2" fill="white"/></svg></div><div class="name">Overdue balance</div><div class="file">overview-overdue-balance.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="48" height="48" viewBox="0 0 28 28" fill="none"><rect x="3" y="6" width="22" height="19" rx="2" fill="#FDB528"/><rect x="3" y="6" width="22" height="5" fill="#e09e1f"/><rect x="8" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/><rect x="18" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/><path d="M10 17.5l2.5 2.5 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">First facility</div><div class="file">overview-first-facility.svg</div></div>
+  </div>
+
+  <h2>Dialogs / status</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview" style="color:#a5690a"><svg width="36" height="36" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11" r="0.8" fill="currentColor"/></svg></div><div class="name">Warning alert</div><div class="file">warning-alert.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="36" height="36" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" fill="currentColor"/><path d="M4 7l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Check (filled circle)</div><div class="file">check-circle-filled.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="36" height="36" viewBox="0 0 14 14" fill="none"><path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Check (thin)</div><div class="file">check-thin.svg</div></div>
+    <div class="tile"><div class="preview" style="color:#55A629"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#f5fff9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Check chip</div><div class="file">check-chip.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Check (large)</div><div class="file">check-large.svg</div></div>
+  </div>
+
+  <h2>Sale-deal CTAs / title tile</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview on-dark"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M2 14h12M3 11l7.5-7.5a1.5 1.5 0 012.1 0l.9.9a1.5 1.5 0 010 2.1L6 14H3v-3z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Sign deal CTA</div><div class="file">cta-sign-deal.svg</div></div>
+    <div class="tile"><div class="preview on-dark"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M6 8l2 2 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8v5a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1h7" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="name">Execute sale CTA</div><div class="file">cta-execute-sale.svg</div></div>
+    <div class="tile"><div class="preview on-dark"><svg width="32" height="32" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Activate check CTA</div><div class="file">cta-activate-check.svg</div></div>
+    <div class="tile"><div class="preview on-dark"><svg width="32" height="32" viewBox="0 0 20 20" fill="none"><rect x="4" y="5" width="12" height="13" rx="1.5" stroke="white" stroke-width="1.5"/><rect x="7" y="3" width="6" height="3" rx="0.5" stroke="white" stroke-width="1.5"/><path d="M7.5 11.5l2 2 3.5-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Page tile — Sale deals</div><div class="file">page-tile-sale-deals.svg</div></div>
+  </div>
+
+  <h2>Export dropdown items</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 18 18" fill="none"><path d="M4 2h6l3 3v10a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2v3h3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 10h6M6 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="name">Export to Excel</div><div class="file">dropdown-export-excel.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 18 18" fill="none"><path d="M4 14V7M9 14V4M14 14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="name">Rating report</div><div class="file">dropdown-rating-report.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 18 18" fill="none"><path d="M3 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 5h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Cash flow report</div><div class="file">dropdown-cash-flow-report.svg</div></div>
+  </div>
+
+  <h2>Form / misc</h2>
+  <div class="grid">
+    <div class="tile"><div class="preview"><svg width="44" height="36" viewBox="0 0 22 18" fill="none"><path d="M2 9h17M14 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Arrow right</div><div class="file">arrow-right.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 8 8" fill="none"><path d="M2 3l2 2 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Chevron down (small)</div><div class="file">chevron-down-small.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="36" height="24" viewBox="0 0 12 8" fill="none"><path d="M1 1.5l5 5 5-5" stroke="#32475c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="name">Chevron down (input)</div><div class="file">chevron-down-input.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 13h18" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="name">Briefcase</div><div class="file">briefcase.svg</div></div>
+    <div class="tile"><div class="preview"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="name">Owner empty</div><div class="file">owner-empty.svg</div></div>
+  </div>
+</body>
+</html>

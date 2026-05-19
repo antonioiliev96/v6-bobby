@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Capital 2025 Pool — Partake</title>
+  <link rel="stylesheet" href="tokens/partake-variables.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top header ────────────────────────────────────────── */
+    .top-header {
+      background: var(--bg-white);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .logo img { display: block; height: 36px; width: 142px; }
+
+    .user-menu { position: relative; width: 40px; height: 40px; }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; cursor: pointer; background: #DCE7FF; display: flex; align-items: center; justify-content: center; color: var(--brand-primary); }
+    .user-avatar img { width: 100%; height: 100%; display: block; }
+    .user-chevron {
+      position: absolute; bottom: 0; right: -8px;
+      width: 18px; height: 18px;
+      background: var(--bg-white); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Body layout ──────────────────────────────────────── */
+    .app-body { display: flex; flex: 1; overflow: hidden; }
+
+    /* ── Sidebar ──────────────────────────────────────────── */
+    .sidebar {
+      width: 251px; flex-shrink: 0;
+      background: var(--bg-page);
+      border-right: 1px solid var(--border-color);
+      overflow-y: auto;
+      padding: 16px 8px 16px 16px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .sidebar-top-bar {
+      display: flex; align-items: center;
+      padding-bottom: 5px; padding-top: 8px;
+      border-bottom: 1px solid var(--divider-color);
+    }
+    .sidebar-menu-btn {
+      width: 30px; height: 30px; border: none; background: none;
+      border-radius: 15px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-primary);
+    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; }
+    .nav-item > .nav-btn {
+      width: 100%; display: flex; align-items: center;
+      height: 41px; padding: 0 4px 0 8px;
+      border: none; background: none;
+      border-radius: var(--radius-md); cursor: pointer;
+      color: var(--text-primary); font-family: inherit;
+      font-size: 14px; font-weight: 400; gap: 4px;
+    }
+    .nav-btn .nav-label { flex: 1; text-align: left; }
+    .nav-btn .nav-chevron {
+      width: 7px; height: 7px;
+      border-right: 2px solid var(--text-primary);
+      border-bottom: 2px solid var(--text-primary);
+      transform: rotate(45deg); opacity: 0.87; flex-shrink: 0;
+    }
+    .nav-btn .nav-chevron.open {
+      transform: rotate(-135deg); border-color: var(--brand-primary);
+    }
+    .nav-btn.active-section { color: var(--brand-primary); font-weight: 700; }
+    .nav-icon {
+      width: 20px; height: 20px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: inherit;
+    }
+    .nav-subitems {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 8px 0 15px 0;
+    }
+    .nav-subitems a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 8px 8px 20px;
+      border-radius: var(--radius-md); text-decoration: none;
+      font-size: 14px; font-weight: 400;
+      color: rgba(50, 71, 92, 0.87);
+      transition: background 0.15s;
+    }
+    .nav-subitems a:hover { background: var(--bg-selected); }
+    .nav-subitems a.active {
+      background: var(--active-link-bg);
+      color: var(--brand-primary); font-weight: 700;
+    }
+
+    /* ── Main content ─────────────────────────────────────── */
+    .main-content {
+      flex: 1; display: flex; flex-direction: column;
+      overflow: hidden; background: var(--bg-page);
+    }
+
+    /* Sticky page header */
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 24px 10px;
+      background: var(--bg-page);
+      flex-shrink: 0; gap: 10px;
+      min-height: 64px;
+    }
+    .page-title-group {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .back-btn {
+      width: 34px; height: 34px;
+      border-radius: 17px;
+      background: var(--active-link-bg);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brand-primary);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .back-btn:hover { background: rgba(0, 80, 207, 0.22); }
+    .page-title {
+      font-size: 28px; font-weight: 700; line-height: 36px;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-status-badge {
+      display: inline-flex; align-items: center;
+      padding: 4px 14px;
+      border-radius: 16px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      background: var(--chip-success-bg);
+      color: var(--chip-success-text);
+      margin-left: 4px;
+    }
+    /* ── Export dropdown ──────────────────────────────────── */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 220px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(50, 71, 92, 0.18);
+      padding: 8px 0;
+      display: none;
+      z-index: 20;
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-item {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; padding: 10px 16px;
+      background: transparent; border: none;
+      cursor: pointer; font-family: inherit;
+      font-size: 14px; font-weight: 500;
+      color: var(--text-primary); text-align: left;
+    }
+    .dropdown-item:hover { background: var(--active-link-bg); color: var(--brand-primary); }
+    .dropdown-item svg { color: var(--brand-primary); flex-shrink: 0; }
+    .page-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 28px;
+      border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn-outline {
+      height: 38px;
+      background: var(--bg-white);
+      color: var(--brand-primary);
+      border-color: rgba(0, 80, 207, 0.45);
+      letter-spacing: 0.3px;
+      padding: 0 18px;
+    }
+    .btn-outline:hover { background: var(--active-link-bg); }
+
+    .btn-edit {
+      display: flex; align-items: center; gap: 6px;
+      height: 40px; padding: 0 24px;
+      background: var(--brand-primary);
+      color: var(--bg-white);
+      border: none; border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      letter-spacing: 0.3px; cursor: pointer;
+      box-shadow: var(--shadow-lg); white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-edit:hover { opacity: 0.9; }
+
+    /* Scrollable body */
+    .main-scroll {
+      flex: 1; overflow-y: auto;
+      padding: 20px 24px 24px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 24px 28px;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 36px;
+      margin-bottom: 20px;
+    }
+    .card-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.96px;
+      line-height: 18px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* ── Overview card ────────────────────────────────────── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+    .overview-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 21px 8px 20px;
+      min-height: 60px;
+      position: relative;
+    }
+    .overview-item + .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 10%;
+      height: 80%;
+      width: 1px;
+      background: #d2d7db;
+    }
+    .overview-icon {
+      width: 44px; height: 44px;
+      border-radius: 22px;
+      background: rgba(50, 71, 92, 0.05);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .overview-icon svg { width: 28px; height: 28px; display: block; }
+    .overview-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .overview-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: #84919d;
+      line-height: 18px;
+    }
+    .overview-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #32475c;
+      line-height: 26px;
+    }
+
+    /* ── Pool Details card ────────────────────────────────── */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px 40px;
+    }
+    .details-field { display: flex; flex-direction: column; gap: 6px; }
+    .details-label {
+      font-size: 12px;
+      color: var(--text-subtitle);
+      letter-spacing: 0.2px;
+    }
+    .details-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ── Default pool chip ────────────────────────────────── */
+    .default-pool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px 4px 8px;
+      background: #EEF4FF;
+      border: 1px solid #C7D7F9;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-primary);
+      letter-spacing: 0.2px;
+    }
+    .default-pool-chip svg { flex-shrink: 0; }
+
+    /* ── Financial Source card ────────────────────────────── */
+    .fs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .fs-col { min-width: 0; }
+    .fs-col + .fs-col {
+      padding-left: 40px;
+      border-left: 1px solid rgba(50, 71, 92, 0.07);
+    }
+    .financial-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.96px;
+      line-height: 18px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .fin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+    .fin-grid.account-only {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+    .fin-field { display: flex; flex-direction: column; gap: 6px; }
+    .fin-label {
+      font-size: 12px;
+      color: var(--text-subtitle);
+      letter-spacing: 0.2px;
+    }
+    .fin-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    @media (max-width: 1100px) {
+      .fs-grid { grid-template-columns: 1fr; gap: 24px; }
+      .fs-col + .fs-col {
+        padding-left: 0; border-left: none;
+        padding-top: 24px; border-top: 1px solid rgba(50, 71, 92, 0.07);
+      }
+    }
+
+    /* ── Pool Owners card ─────────────────────────────────── */
+    .owners-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .owners-table thead tr {
+      background: var(--table-header-bg);
+      border-bottom: 1px solid var(--table-header-border);
+    }
+    .owners-table th {
+      height: 48px;
+      padding: 0 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-heading);
+      white-space: nowrap;
+    }
+    .owners-table tbody tr {
+      border-bottom: 1px solid rgba(50, 71, 92, 0.08);
+    }
+    .owners-table tbody tr:last-child { border-bottom: none; }
+    .owners-table td {
+      height: 56px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .owner-name-cell {
+      font-weight: 600;
+      color: var(--brand-primary);
+    }
+    /* Grid mirrors the owners-table columns so "Total: 100%" lands directly
+       under the Ownership % column, visually in line with the row values. */
+    .owners-total-row {
+      display: grid;
+      grid-template-columns: 1fr 180px 130px 180px 220px;
+      align-items: center;
+      padding: 16px 0 4px;
+      font-size: 14px;
+    }
+    .owners-total-label {
+      grid-column: 2;
+      justify-self: end;
+      padding-right: 8px;
+      color: var(--text-subtitle);
+      font-weight: 500;
+    }
+    .owners-total-value {
+      grid-column: 3;
+      justify-self: start;
+      padding-left: 16px;
+      color: var(--status-success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .footer {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 4px; padding: 8px 0 0; flex-shrink: 0;
+    }
+    .footer-label {
+      font-size: 11px; text-transform: uppercase;
+      color: rgba(50, 71, 92, 0.87); letter-spacing: 0.3px;
+    }
+    .footer-logo img { display: block; height: 24px; width: 95px; }
+
+    svg { display: block; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Top header -->
+  <header class="top-header">
+    <div class="logo">
+      <img src="assets/logo.svg" alt="Partake" />
+    </div>
+    <div class="user-menu">
+      <div class="user-avatar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-label="User"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.5-3.4 3.4-5.5 7-5.5s6.5 2.1 7 5.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="user-chevron">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+          <path d="M2 3l2 2 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-top-bar">
+        <button class="sidebar-menu-btn" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5h14M3 10h8M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M17 7.5L14 10l3 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 2.5v1.5M10 16v1.5M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M2.5 10h1.5M16 10h1.5M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Operations</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn active-section">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="6" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 6V4.5A1.5 1.5 0 018.5 3h3A1.5 1.5 0 0113 4.5V6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 10.5h14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Facility Sales</span>
+            <span class="nav-chevron open"></span>
+          </button>
+          <div class="nav-subitems">
+            <a href="pools.html" class="active">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="10" cy="10" r="3" fill="currentColor"/>
+              </svg>
+              Pools
+            </a>
+            <a href="sale-deals.html">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="4" y="5" width="12" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="7" y="3" width="6" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7.5 11.5l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Sale deals
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <ellipse cx="10" cy="5" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 5v10c0 1.1 2.7 2 6 2s6-.9 6-2V5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 10c0 1.1 2.7 2 6 2s6-.9 6-2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Product Catalog</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M5 3h10a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Reference data</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.5L4 4.5v5c0 3.5 2.5 6.5 6 8 3.5-1.5 6-4.5 6-8v-5l-6-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M7.5 10l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Regulatory reports</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M8.8 2.6l-.3 1.4a6 6 0 00-1.4.8L5.7 4.2 4.2 5.7l.6 1.4a6 6 0 00-.8 1.4l-1.4.3v2.4l1.4.3a6 6 0 00.8 1.4l-.6 1.4 1.5 1.5 1.4-.6a6 6 0 001.4.8l.3 1.4h2.4l.3-1.4a6 6 0 001.4-.8l1.4.6 1.5-1.5-.6-1.4a6 6 0 00.8-1.4l1.4-.3V8.8l-1.4-.3a6 6 0 00-.8-1.4l.6-1.4-1.5-1.5-1.4.6a6 6 0 00-1.4-.8l-.3-1.4H8.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Configurations</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- Sticky page header -->
+      <div class="page-header">
+        <div class="page-title-group">
+          <a href="pools.html" class="back-btn" aria-label="Back to Pools">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <h1 class="page-title">Meridian Capital 2025 Pool</h1>
+          <span class="page-status-badge">Active</span>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M14 10v3a1 1 0 01-1 1H3a1 1 0 01-1-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M5 7l3 3 3-3M8 10V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Rating report
+          </button>
+          <a href="pool-new.html?edit=meridian" class="btn-edit">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M11 2l3 3-8 8H3v-3l8-8z" stroke="white" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+            </svg>
+            Edit
+          </a>
+        </div>
+      </div>
+
+      <div class="main-scroll">
+
+        <!-- Overview -->
+        <section class="card">
+          <h2 class="card-title">Overview</h2>
+          <div class="overview-grid">
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="11" fill="#55A629"/>
+                  <g transform="translate(28,0) scale(-1,1)"><path d="M14 7v14M10.5 10h5a2.25 2.25 0 010 4.5h-3a2.25 2.25 0 000 4.5h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></g>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Facilities outstanding balance</span>
+                <span class="overview-value">12,450,000<span style="font-size: 12px; font-weight: 400; color: #84919d; margin-left: 2px;">₪</span></span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M14 3L26 24H2L14 3z" fill="#BF2F16"/>
+                  <rect x="13" y="11" width="2" height="7" rx="1" fill="white"/>
+                  <circle cx="14" cy="20.5" r="1.2" fill="white"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Overdue balance</span>
+                <span class="overview-value">34,200<span style="font-size: 12px; font-weight: 400; color: #84919d; margin-left: 2px;">₪</span></span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M3 12L14 5l11 7v1.5H3V12z" fill="#21AEDB"/>
+                  <rect x="5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="10" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="15.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="20.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="3" y="22.5" width="22" height="2" fill="#21AEDB"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Total facilities</span>
+                <span class="overview-value">24</span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <rect x="6" y="4" width="16" height="20" rx="2" fill="#21AEDB"/>
+                  <rect x="10" y="2.5" width="8" height="3.5" rx="1" fill="#1a8cb0"/>
+                  <path d="M9.5 11h9M9.5 15h9M9.5 19h6" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Total loans</span>
+                <span class="overview-value">47</span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <rect x="3" y="6" width="22" height="19" rx="2" fill="#FDB528"/>
+                  <rect x="3" y="6" width="22" height="5" fill="#e09e1f"/>
+                  <rect x="8" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/>
+                  <rect x="18" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/>
+                  <path d="M10 17.5l2.5 2.5 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">First facility assigned</span>
+                <span class="overview-value">15.03.2024</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pool Details -->
+        <section class="card">
+          <h2 class="card-title">Pool Details</h2>
+          <div class="details-grid">
+            <div class="details-field">
+              <span class="details-label">Pool Name</span>
+              <span style="display:flex;align-items:center;gap:10px;">
+                <span class="details-value">Meridian Capital 2025 Pool</span>
+                <span class="default-pool-chip" id="defaultPoolChip" style="display:none;">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <circle cx="7" cy="7" r="6.5" fill="var(--brand-primary)"/>
+                    <path d="M4 7l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Default pool
+                </span>
+              </span>
+            </div>
+            <div class="details-field">
+              <span class="details-label">Description</span>
+              <span class="details-value">Diversified investment pool for institutional clients - FY 2025</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pool Owners -->
+        <section class="card">
+          <h2 class="card-title">Pool Owners</h2>
+          <table class="owners-table">
+            <thead>
+              <tr>
+                <th>Owner Name</th>
+                <th style="width: 180px;">Unique ID</th>
+                <th style="width: 130px;">Ownership %</th>
+                <th style="width: 180px;">Accounting Code</th>
+                <th style="width: 220px;">Credit bureau indicator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="owner-name-cell">Meridian Financial Ltd</td>
+                <td>MER-001</td>
+                <td>50%</td>
+                <td>ACC-AF-001</td>
+                <td>BC (Banking corporation)</td>
+              </tr>
+              <tr>
+                <td class="owner-name-cell">Atlas Capital Partners</td>
+                <td>ATC-002</td>
+                <td>30%</td>
+                <td>ACC-AT-002</td>
+                <td>CC (Debit card issuer)</td>
+              </tr>
+              <tr>
+                <td class="owner-name-cell">Green Valley Holdings</td>
+                <td>GVH-003</td>
+                <td>20%</td>
+                <td>ACC-GV-003</td>
+                <td>PI (Institutional body)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="owners-total-row">
+            <span class="owners-total-label">Total:</span>
+            <span class="owners-total-value">
+              100%
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </section>
+
+        <!-- Financial Source -->
+        <section class="card">
+          <h2 class="card-title">Financial Source</h2>
+
+          <div class="fs-grid">
+            <div class="fs-col">
+              <h3 class="financial-subtitle">Disbursement Details</h3>
+              <div class="fin-grid">
+                <div class="fin-field">
+                  <span class="fin-label">External ID</span>
+                  <span class="fin-value">EXT-DSB-0042</span>
+                </div>
+                <div class="fin-field">
+                  <span class="fin-label">Institution Code</span>
+                  <span class="fin-value">ABSA</span>
+                </div>
+                <div class="fin-field">
+                  <span class="fin-label">Bank Number</span>
+                  <span class="fin-value">632005</span>
+                </div>
+                <div class="fin-field">
+                  <span class="fin-label">Branch Number</span>
+                  <span class="fin-value">00132</span>
+                </div>
+              </div>
+              <div class="fin-grid account-only">
+                <div class="fin-field">
+                  <span class="fin-label">Account Number</span>
+                  <span class="fin-value">4083901122</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fs-col">
+              <h3 class="financial-subtitle">Repayment Details</h3>
+              <div class="fin-grid">
+                <div class="fin-field">
+                  <span class="fin-label">External ID</span>
+                  <span class="fin-value">EXT-REP-0091</span>
+                </div>
+                <div class="fin-field">
+                  <span class="fin-label">Institution Code</span>
+                  <span class="fin-value">FNB</span>
+                </div>
+                <div class="fin-field">
+                  <span class="fin-label">Bank Number</span>
+                  <span class="fin-value">250655</span>
+                </div>
+                <div class="fin-field">
+                  <span class="fin-label">Branch Number</span>
+                  <span class="fin-value">00251</span>
+                </div>
+              </div>
+              <div class="fin-grid account-only">
+                <div class="fin-field">
+                  <span class="fin-label">Account Number</span>
+                  <span class="fin-value">6271004438</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer (scrolls with content) -->
+        <footer class="footer">
+          <span class="footer-label">Powered by</span>
+          <div class="footer-logo">
+            <img src="assets/logo.svg" alt="Partake" />
+          </div>
+        </footer>
+
+      </div><!-- /main-scroll -->
+    </main>
+
+  </div><!-- /app-body -->
+
+  <script>
+    // Export dropdown toggle
+    (function() {
+      const dropdown = document.getElementById('exportDropdown');
+      const btn = document.getElementById('exportBtn');
+      if (!dropdown || !btn) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = dropdown.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', () => {
+        dropdown.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    })();
+
+    try {
+      const chip = document.getElementById('defaultPoolChip');
+      if (chip) chip.style.display = sessionStorage.getItem('poolIsDefault') === '1' ? 'inline-flex' : 'none';
+    } catch (e) {}
+  </script>
+
+</body>
+</html>

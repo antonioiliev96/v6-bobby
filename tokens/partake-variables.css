@@ -1,0 +1,79 @@
+/* Partake Color Tokens — CSS Custom Properties
+ * Fill in the actual values from your Figma variables export.
+ * These back every var(--*) reference in partake-tokens.js.
+ */
+
+:root {
+  /* Brand */
+  --brand-primary: #0050cf;
+  --brand-secondary: #0fb7e3;
+
+  /* Text */
+  --text-primary: #32475c;
+  --text-secondary: rgba(50, 71, 92, 0.5);
+  --text-heading: #212121;
+  --text-subtitle: rgba(50, 71, 92, 0.6);
+
+  /* Backgrounds */
+  --bg-white: #ffffff;
+  --bg-gray: #f4f6fb;
+  --bg-blue-light: #d8e1f0;
+  --bg-selected: rgba(0, 80, 207, 0.12);
+  --bg-selected-card: rgba(0, 80, 207, 0.08);
+  --bg-page: #edf2fb;
+
+  /* Status */
+  --status-warning: #ffab00;
+  --status-info: #0050cf;
+  --status-success: #54a62f;
+  --status-purple: #b000ff;
+  --status-error: #d32f2f;
+
+  /* Chips */
+  --chip-danger-bg: #d32f2f;
+  --chip-danger-text: #ffffff;
+  --chip-warning-bg: #ffab00;
+  --chip-warning-text: #ffffff;
+  --chip-primary-bg: rgba(0, 80, 207, 0.12);
+  --chip-primary-text: #0050cf;
+  --chip-success-bg: #54a62f;
+  --chip-success-text: #ffffff;
+  --chip-accent-bg: #b000ff;
+  --chip-accent-text: #ffffff;
+
+  /* Table */
+  --table-header-bg: #f4f6fb;
+  --table-header-border: rgba(50, 71, 92, 0.1);
+  --table-sort-icon: rgba(50, 71, 92, 0.6);
+
+  /* Icons */
+  --icon-gray: rgba(50, 71, 92, 0.6);
+  --icon-tabs: #0050cf;
+  --icon-consent: #32475c;
+
+  /* Borders & Dividers */
+  --border-color: rgba(50, 71, 92, 0.12);
+  --divider-color: rgba(50, 71, 92, 0.12);
+
+  /* Active / Link */
+  --active-link-bg: rgba(0, 80, 207, 0.12);
+  --active-link-border: #0050cf;
+
+  /* Expansion */
+  --expansion-border: rgba(50, 71, 92, 0.12);
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Shadows */
+  --shadow-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0px 1px 2px 2px rgba(50, 71, 92, 0.02), 0px 1px 4px 1px rgba(50, 71, 92, 0.04), 0px 1px 2px 1px rgba(50, 71, 92, 0.06);
+  --shadow-lg: 0px 2px 6px 0px rgba(0, 80, 207, 0.3);
+
+  /* Gradients */
+  --gradient-main: linear-gradient(90deg, #375eab 0%, #0fb7e3 100%);
+  --gradient-main-reverse: linear-gradient(270deg, #375eab 0%, #0fb7e3 100%);
+}

@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Sale Deal — Partake</title>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <link rel="stylesheet" href="tokens/partake-variables.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top header ────────────────────────────────────────── */
+    .top-header { background: var(--bg-white); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: space-between; padding: 10px 24px; flex-shrink: 0; z-index: 10; }
+    .logo img { display: block; height: 36px; width: 142px; }
+    .user-menu { position: relative; width: 40px; height: 40px; }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; cursor: pointer; background: #DCE7FF; display: flex; align-items: center; justify-content: center; color: var(--brand-primary); }
+    .user-avatar img { width: 100%; height: 100%; display: block; }
+    .user-chevron { position: absolute; bottom: 0; right: -8px; width: 18px; height: 18px; background: var(--bg-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+
+    /* ── Body layout ──────────────────────────────────────── */
+    .app-body { display: flex; flex: 1; overflow: hidden; }
+
+    /* ── Sidebar (same as rest) ───────────────────────────── */
+    .sidebar { width: 251px; flex-shrink: 0; background: var(--bg-page); border-right: 1px solid var(--border-color); overflow-y: auto; padding: 16px 8px 16px 16px; display: flex; flex-direction: column; gap: 28px; }
+    .sidebar-top-bar { display: flex; align-items: center; padding-bottom: 5px; padding-top: 8px; border-bottom: 1px solid var(--divider-color); }
+    .sidebar-menu-btn { width: 30px; height: 30px; border: none; background: none; border-radius: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-primary); }
+    .nav-list { list-style: none; display: flex; flex-direction: column; }
+    .nav-item > .nav-btn { width: 100%; display: flex; align-items: center; height: 41px; padding: 0 4px 0 8px; border: none; background: none; border-radius: var(--radius-md); cursor: pointer; color: var(--text-primary); font-family: inherit; font-size: 14px; font-weight: 400; gap: 4px; }
+    .nav-btn .nav-label { flex: 1; text-align: left; }
+    .nav-btn .nav-chevron { width: 7px; height: 7px; border-right: 2px solid var(--text-primary); border-bottom: 2px solid var(--text-primary); transform: rotate(45deg); opacity: 0.87; flex-shrink: 0; }
+    .nav-btn .nav-chevron.open { transform: rotate(-135deg); border-color: var(--brand-primary); }
+    .nav-btn.active-section { color: var(--brand-primary); font-weight: 700; }
+    .nav-icon { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: inherit; }
+    .nav-subitems { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 15px 0; }
+    .nav-subitems a { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: var(--radius-md); text-decoration: none; font-size: 14px; font-weight: 400; color: rgba(50,71,92,0.87); transition: background 0.15s; }
+    .nav-subitems a:hover { background: var(--bg-selected); }
+    .nav-subitems a.active { background: var(--active-link-bg); color: var(--brand-primary); font-weight: 700; }
+
+    /* ── Main ─────────────────────────────────────────────── */
+    .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-page); }
+
+    .view-toggle {
+      display: flex; gap: 8px;
+      padding: 16px 24px 0;
+      flex-shrink: 0;
+    }
+    .vtbtn {
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(50,71,92,0.22);
+      background: var(--bg-white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtitle);
+      cursor: pointer;
+    }
+    .vtbtn.on { background: var(--brand-primary); color: var(--bg-white); border-color: var(--brand-primary); }
+
+    .page-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 24px 10px; background: var(--bg-page); flex-shrink: 0; gap: 10px; flex-wrap: wrap; min-height: 64px; }
+    .page-title-group { display: flex; align-items: center; gap: 10px; }
+    .back-btn { width: 34px; height: 34px; border-radius: 17px; background: var(--active-link-bg); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--brand-primary); text-decoration: none; transition: background 0.15s; }
+    .back-btn:hover { background: rgba(0,80,207,0.22); }
+    .page-title { font-size: 28px; font-weight: 700; line-height: 36px; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-left: 4px; }
+    .page-badge.draft { background: var(--chip-warning-bg); color: var(--chip-warning-text); }
+    .page-badge.signed { background: #7C43D7; color: #ffffff; }
+    .page-badge.active { background: var(--chip-success-bg); color: var(--chip-success-text); }
+    .page-badge.processing { background: var(--brand-primary); color: #ffffff; }
+    .page-badge.failed { background: var(--chip-danger-bg); color: var(--chip-danger-text); }
+    .page-badge.cancelled { background: #6B7280; color: #ffffff; }
+    .page-badge.closed { background: #1F2937; color: #ffffff; }
+    .hactions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 28px;
+      border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      height: 38px;
+      background: transparent;
+      color: rgba(50, 71, 92, 0.87);
+      border-color: rgba(50, 71, 92, 0.3);
+      letter-spacing: 1.2px;
+      padding: 0 21px;
+      min-width: 64px;
+    }
+    .btn-ghost:hover { background: rgba(50, 71, 92, 0.04); }
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--bg-white);
+      box-shadow: var(--shadow-lg);
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-outline {
+      height: 38px;
+      background: var(--bg-white);
+      color: var(--brand-primary);
+      border-color: rgba(0, 80, 207, 0.45);
+      letter-spacing: 0.3px;
+      padding: 0 18px;
+    }
+    .btn-outline:hover { background: var(--active-link-bg); }
+    /* Uses #B000FF (vivid purple) shared with the Execute confirmation dialog
+       so the header CTA and the dialog CTA match. White text on #B000FF meets
+       WCAG AA contrast (~6.9:1). */
+    /* Execute sale CTA — blue→purple gradient (matches sale-deal-filled.html). */
+    .btn-warning {
+      background: linear-gradient(90deg, #0050CF 0%, #B000FF 100%);
+      color: var(--bg-white);
+      box-shadow: 0 2px 6px 0 rgba(120, 40, 220, 0.3);
+      letter-spacing: 0.3px;
+      border: 0;
+    }
+    .btn-warning:hover { background: linear-gradient(90deg, #003FA8 0%, #9600D9 100%); }
+
+    /* Export dropdown */
+    .dropdown { position: relative; }
+    .dropdown-toggle .caret {
+      width: 10px; height: 10px;
+      border-right: 1.6px solid currentColor;
+      border-bottom: 1.6px solid currentColor;
+      transform: rotate(45deg) translate(-2px, -2px);
+      transition: transform 0.15s ease;
+      margin-left: 2px;
+    }
+    .dropdown.open .dropdown-toggle .caret {
+      transform: rotate(-135deg) translate(-2px, -2px);
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 220px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(50, 71, 92, 0.18);
+      padding: 8px 0;
+      display: none;
+      z-index: 20;
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-item {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%;
+      padding: 10px 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: left;
+    }
+    .dropdown-item:hover { background: var(--active-link-bg); color: var(--brand-primary); }
+    .dropdown-item svg { color: var(--brand-primary); flex-shrink: 0; }
+
+    /* scrollbar-gutter reserves the scrollbar space even when not scrolling,
+       so the Overview card's right edge stays in line with the page-header's
+       right edge (Export / Execute sale CTAs) regardless of overflow state. */
+    .main-scroll { flex: 1; overflow-y: auto; scrollbar-gutter: stable; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+    /* ── Overview card (compact variant) ────────────────────── */
+    .overview-group {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    /* When the "At execution" label is hidden, drop the reserved label
+       column so the grid spans the full width (otherwise the remaining
+       stats squeeze into the 92px track). */
+    .overview-group.no-label { grid-template-columns: 1fr; }
+    .overview-group + .overview-group {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider-color);
+    }
+    .overview-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.8px;
+      line-height: 16px;
+      text-transform: uppercase;
+    }
+    .overview-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+    .overview-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .overview-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 6px 18px;
+      min-height: 54px;
+      position: relative;
+    }
+    .overview-item + .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 12%;
+      height: 76%;
+      width: 1px;
+      background: #d2d7db;
+    }
+    .overview-icon {
+      width: 40px; height: 40px;
+      border-radius: 20px;
+      background: rgba(50, 71, 92, 0.05);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .overview-icon svg { width: 26px; height: 26px; display: block; }
+    .overview-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .overview-label { font-size: 12px; font-weight: 400; color: #84919d; line-height: 16px; }
+    .overview-value { font-size: 17px; font-weight: 700; color: #32475c; line-height: 24px; }
+    .overview-value .pct { font-size: 12px; font-weight: 500; }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .card { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 20px 24px 24px; flex-shrink: 0; }
+    .card-title {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 36px;
+      margin-bottom: 18px;
+    }
+    .card-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.96px;
+      line-height: 18px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* ── Read-only field display (matches Financial Source view) ───── */
+    /* Deal details — 4-column read-only grid (matches the 4-column editable
+       layout on the New / Filled deal pages). Description spans all 4 cols
+       on a second row via .ro-field-full. */
+    .ro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 20px 32px;
+    }
+    .ro-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ro-field-full { grid-column: 1 / -1; }
+    .ro-label {
+      font-size: 12px;
+      color: var(--text-subtitle);
+      letter-spacing: 0.2px;
+    }
+    .ro-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    /* Editable value rendered inside a .ro-field — keeps the same label
+       caption above, but the value is an actual editable input (e.g. Signed
+       date stays editable after a deal has been signed). */
+    .ro-value-input {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-white);
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      border-radius: 4px;
+      padding: 6px 10px;
+      max-width: 220px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .ro-value-input:focus { border-color: var(--brand-primary); }
+
+    /* ── Form fields (Material-style outlined) ────────────── */
+    .fg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .fg3 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+    /* Material outlined field (MagicPath-inspired colors).
+       - Empty + unfocused: label rests inside the input, 1px gray border.
+       - Focused or filled: label floats up to notch the top border.
+       - Border is neutral gray when idle/filled; only focus turns it brand blue + 2px.
+       - Label color stays steady; no color change on focus. */
+    .field { position: relative; height: 44px; }
+    .field fieldset {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(0, 0, 0, 0.38);
+      border-radius: 6px;
+      pointer-events: none;
+      padding: 0 8px;
+      margin: 0;
+      transition: border-color 150ms ease, border-width 150ms ease;
+    }
+    .field fieldset legend {
+      margin-left: 8px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      height: 12px;
+      visibility: hidden;
+      white-space: nowrap;
+      max-width: 0.01px;
+      transition: max-width 80ms ease-in, padding 80ms ease-in;
+    }
+    .field:focus-within fieldset legend,
+    .field.has-value fieldset legend {
+      max-width: 220px;
+      padding: 0 4px;
+      transition: max-width 120ms ease-out 40ms, padding 120ms ease-out 40ms;
+    }
+    .field label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      transform-origin: top left;
+      font-size: 16px;
+      line-height: 24px;
+      color: rgba(0, 0, 0, 0.54);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 150ms ease, top 150ms ease, left 150ms ease;
+    }
+    .field:focus-within label,
+    .field.has-value label {
+      top: 0;
+      left: 12px;
+      transform: scale(0.75) translateY(-12px);
+    }
+    .field label .req { color: var(--status-error); }
+    .field input,
+    .field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 20px;
+      color: rgba(0, 0, 0, 0.87);
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .field select {
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5l5 5 5-5' stroke='%2332475c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+    .field input[type="date"] { padding-right: 14px; }
+    .field input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 4px; padding: 0; }
+    /* Date inputs always show native dd/mm/yyyy widget — keep label floated */
+    .field:has(input[type="date"]) label {
+      top: 0;
+      left: 12px;
+      transform: scale(0.75) translateY(-12px);
+    }
+    .field:has(input[type="date"]) fieldset legend {
+      max-width: 220px;
+      padding: 0 4px;
+    }
+    .field:focus-within fieldset {
+      border-color: var(--brand-primary);
+      border-width: 2px;
+    }
+    .field.ro fieldset { border-color: rgba(0,0,0,0.22); background: var(--bg-gray); }
+    .field.ro input, .field.ro select { color: var(--text-primary); pointer-events: none; }
+    .field.ro select { background-image: none; padding-right: 16px; cursor: default; }
+
+    .pool-row { display: flex; align-items: center; gap: 16px; }
+    .pool-field { flex: 1; }
+    .pool-arrow { display: inline-flex; align-items: center; color: var(--brand-primary); flex-shrink: 0; align-self: center; }
+
+    /* ── Deal facilities ─────────────────────────────────── */
+    .sub-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .sub-title { font-size: 24px; font-weight: 500; color: var(--text-primary); line-height: 36px; }
+    .btn-add-facility {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px;
+      padding: 0 17px;
+      border: 1px solid rgba(0, 80, 207, 0.45);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--brand-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-add-facility:hover { background: var(--active-link-bg); }
+
+    .mini-stats { display: flex; align-items: center; background: #F7FDF8; border-radius: var(--radius-sm); padding: 10px 22px; margin-bottom: 14px; }
+    .mini-stat { display: flex; flex-direction: row; align-items: baseline; gap: 8px; flex: 1; padding: 0 18px; border-right: 1px solid rgba(84, 166, 47, 0.18); }
+    .mini-stat:first-child { padding-left: 0; }
+    .mini-stat:last-child { border-right: none; }
+    .mini-label { font-size: 13px; color: var(--text-subtitle); white-space: nowrap; }
+    .mini-val { font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 24px; white-space: nowrap; }
+    .mini-val.blue { color: var(--brand-primary); }
+    .mini-val.green { color: var(--status-success); }
+
+    .warning-banner { display: none; background: rgba(255,171,0,0.12); border: 1px solid var(--status-warning); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; font-size: 12px; color: #a5690a; align-items: center; gap: 8px; }
+    .warning-banner.show { display: flex; }
+
+    table.fac-table { width: 100%; border-collapse: collapse; }
+    .fac-table thead tr {
+      background: var(--table-header-bg);
+      border-bottom: 1px solid var(--table-header-border);
+      border-radius: 4px 4px 0 0;
+    }
+    .fac-table th {
+      height: 56px;
+      padding: 0 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-heading);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .fac-table tbody tr {
+      background: var(--bg-white);
+      border-bottom: 1px solid rgba(50, 71, 92, 0.08);
+      transition: background 0.15s;
+      cursor: default;
+    }
+    .fac-table tbody tr:last-child { border-bottom: none; }
+    .fac-table tbody tr:hover { background: rgba(0, 80, 207, 0.04); }
+    .fac-table tbody td {
+      height: 62px;
+      padding: 12px 16px;
+      vertical-align: middle;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .fac-id { font-weight: 600; color: var(--brand-primary); font-size: 13px; }
+    .fac-status { display: inline-flex; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: var(--chip-success-bg); color: var(--chip-success-text); }
+    .warn-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,171,0,0.12); border: 1px solid var(--status-warning); border-radius: 4px; padding: 2px 6px; font-size: 10px; color: #a5690a; font-weight: 500; margin-left: 6px; }
+    .delbtn { width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--status-error); }
+    .delbtn:hover { background: rgba(211,47,47,0.1); }
+
+    /* ── Modals ───────────────────────────────────────────── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(50,71,92,0.45); z-index: 100; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--bg-white); border-radius: var(--radius-md); width: 820px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(50,71,92,0.2); }
+    .modal-header { padding: 18px 24px 14px; border-bottom: 1px solid var(--divider-color); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .modal-title { font-size: 24px; font-weight: 500; color: var(--text-primary); line-height: 36px; }
+    .modal-close { width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-subtitle); }
+    .modal-close:hover { background: var(--bg-gray); }
+    /* Top band of the Add facilities modal — mirrors the green
+       Deal facilities mini-overview: #F7FDF8 background, inline
+       baseline-aligned label + value, green-tinted dividers. */
+    .modal-stats { display: flex; background: #F7FDF8; border-bottom: 1px solid rgba(84, 166, 47, 0.18); padding: 14px 20px; flex-shrink: 0; }
+    .modal-stat { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; padding: 0 12px; border-right: 1px solid rgba(84, 166, 47, 0.18); }
+    .modal-stat:first-child { padding-left: 0; }
+    .modal-stat:last-child { border-right: none; }
+    .ms-label { font-size: 12px; color: var(--text-subtitle); line-height: 1.3; }
+    .ms-val { font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 24px; white-space: nowrap; }
+    .ms-val.blue { color: var(--brand-primary); }
+    .ms-val.green { color: var(--status-success); }
+    .modal-filters { padding: 14px 24px; border-bottom: 1px solid var(--divider-color); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; flex-shrink: 0; }
+    .modal-filter { display: flex; flex-direction: column; gap: 4px; }
+    .modal-filter label { font-size: 10px; font-weight: 600; color: var(--text-subtitle); text-transform: uppercase; letter-spacing: 0.4px; }
+    .modal-filter input { height: 34px; border: 1px solid rgba(50,71,92,0.22); border-radius: var(--radius-sm); padding: 0 10px; font-family: inherit; font-size: 12px; color: var(--text-primary); background: var(--bg-white); outline: none; width: 100%; }
+    .modal-filter input:focus { border-color: var(--brand-primary); }
+    .range-row { display: flex; align-items: center; gap: 6px; }
+    .range-row input { flex: 1; }
+    .range-sep { font-size: 11px; color: rgba(50,71,92,0.5); }
+    .modal-body { overflow-y: auto; flex: 1; padding: 0 24px; }
+    .modal-table { width: 100%; border-collapse: collapse; }
+    .modal-table thead tr {
+      background: var(--table-header-bg);
+      border-bottom: 1px solid var(--table-header-border);
+    }
+    .modal-table th {
+      height: 56px;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-heading);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+      position: sticky; top: 0;
+      background: var(--table-header-bg);
+    }
+    .modal-table tbody tr {
+      background: var(--bg-white);
+      border-bottom: 1px solid rgba(50, 71, 92, 0.08);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .modal-table tbody tr:last-child { border-bottom: none; }
+    .modal-table tbody tr:hover { background: rgba(0, 80, 207, 0.04); }
+    .modal-table tbody tr.selected { background: var(--active-link-bg); }
+    .modal-table tbody td {
+      height: 62px;
+      padding: 12px 16px;
+      vertical-align: middle;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .chk { width: 18px; height: 18px; cursor: pointer; accent-color: var(--brand-primary); margin: 0; }
+    .modal-footer { padding: 14px 24px; border-top: 1px solid var(--divider-color); display: flex; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+
+    /* ── Baseline confirmation dialog (cx-dialog) ─────────────
+       Shared with pool-new / sale-deal-new cancel flow. Primary
+       filled-blue action = safe choice; danger-outlined red =
+       irreversible action. */
+    .cx-dialog-overlay {
+      position: fixed; inset: 0;
+      background: rgba(20, 30, 60, 0.28);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 1200;
+      padding: 24px;
+    }
+    .cx-dialog-overlay.open { display: flex; }
+    .cx-dialog {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 20px 48px rgba(15, 27, 55, 0.18), 0 4px 12px rgba(15, 27, 55, 0.08);
+      padding: 32px 36px 28px;
+      position: relative;
+      font-family: inherit;
+      animation: cxDialogIn 0.16s ease-out;
+    }
+    @keyframes cxDialogIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cx-dialog-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      width: 28px; height: 28px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: 0; border-radius: 4px;
+      color: var(--brand-primary, #0050cf);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cx-dialog-close:hover { background: rgba(0, 80, 207, 0.08); }
+    .cx-dialog-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #3b4a6b;
+      letter-spacing: -0.1px;
+    }
+    .cx-dialog-body {
+      margin: 0 0 28px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1f2a44;
+    }
+    .cx-dialog-body strong { color: #0b1735; font-weight: 600; }
+    .cx-dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .cx-btn {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .cx-btn-primary {
+      background: var(--brand-primary, #0050cf);
+      color: #ffffff;
+      border: 1px solid var(--brand-primary, #0050cf);
+    }
+    .cx-btn-primary:hover { background: #003fa8; border-color: #003fa8; }
+    .cx-btn-primary-outline {
+      background: transparent;
+      color: var(--brand-primary, #0050cf);
+      border: 1px solid var(--brand-primary, #0050cf);
+    }
+    .cx-btn-primary-outline:hover { background: rgba(0, 80, 207, 0.08); }
+    .cx-btn-danger-outline {
+      background: transparent;
+      color: #e24c4b;
+      border: 1px solid #e24c4b;
+    }
+    .cx-btn-danger-outline:hover { background: rgba(226, 76, 75, 0.08); }
+    /* Execute sale dialog Proceed button — blue→purple gradient fill
+       (matches the Execute sale CTA and sale-deal-filled.html). */
+    .cx-btn-warning-outline {
+      background: linear-gradient(90deg, #0050CF 0%, #B000FF 100%);
+      color: #ffffff;
+      border: 0;
+    }
+    .cx-btn-warning-outline:hover { background: linear-gradient(90deg, #003FA8 0%, #9600D9 100%); }
+    @media (max-width: 480px) {
+      .cx-dialog { padding: 24px 20px 20px; }
+      .cx-dialog-title { font-size: 20px; }
+      .cx-dialog-actions { flex-direction: column-reverse; }
+      .cx-btn { width: 100%; }
+    }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .footer { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 8px 0 0; flex-shrink: 0; }
+    .footer-label { font-size: 11px; text-transform: uppercase; color: rgba(50,71,92,0.87); letter-spacing: 0.3px; }
+    .footer-logo img { display: block; height: 24px; width: 95px; }
+
+    svg { display: block; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Top header -->
+  <header class="top-header">
+    <div class="logo"><img src="assets/logo.svg" alt="Partake" /></div>
+    <div class="user-menu">
+      <div class="user-avatar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-label="User"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.5-3.4 3.4-5.5 7-5.5s6.5 2.1 7 5.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="user-chevron">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+          <path d="M2 3l2 2 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-top-bar">
+        <button class="sidebar-menu-btn" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5h14M3 10h8M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M17 7.5L14 10l3 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 2.5v1.5M10 16v1.5M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M2.5 10h1.5M16 10h1.5M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Operations</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn active-section">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="6" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 6V4.5A1.5 1.5 0 018.5 3h3A1.5 1.5 0 0113 4.5V6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 10.5h14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Facility Sales</span>
+            <span class="nav-chevron open"></span>
+          </button>
+          <div class="nav-subitems">
+            <a href="pools.html">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="10" cy="10" r="3" fill="currentColor"/>
+              </svg>
+              Pools
+            </a>
+            <a href="sale-deals.html" class="active">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="4" y="5" width="12" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="7" y="3" width="6" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7.5 11.5l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Sale deals
+            </a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <ellipse cx="10" cy="5" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 5v10c0 1.1 2.7 2 6 2s6-.9 6-2V5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 10c0 1.1 2.7 2 6 2s6-.9 6-2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Product Catalog</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M5 3h10a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Reference data</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.5L4 4.5v5c0 3.5 2.5 6.5 6 8 3.5-1.5 6-4.5 6-8v-5l-6-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M7.5 10l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Regulatory reports</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M8.8 2.6l-.3 1.4a6 6 0 00-1.4.8L5.7 4.2 4.2 5.7l.6 1.4a6 6 0 00-.8 1.4l-1.4.3v2.4l1.4.3a6 6 0 00.8 1.4l-.6 1.4 1.5 1.5 1.4-.6a6 6 0 001.4.8l.3 1.4h2.4l.3-1.4a6 6 0 001.4-.8l1.4.6 1.5-1.5-.6-1.4a6 6 0 00.8-1.4l1.4-.3V8.8l-1.4-.3a6 6 0 00-.8-1.4l.6-1.4-1.5-1.5-1.4.6a6 6 0 00-1.4-.8l-.3-1.4H8.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Configurations</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- Page header -->
+      <div class="page-header">
+        <div class="page-title-group">
+          <a href="sale-deals.html" class="back-btn" aria-label="Back to Sale deals">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <h1 class="page-title" id="pageTitle">Meridian Sale Q1 2024</h1>
+          <span class="page-badge active" id="statusBadge">Active</span>
+        </div>
+        <div class="hactions">
+          <button class="btn btn-primary" id="signBtn" style="display:none" onclick="openSignDialog()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 14h12M3 11l7.5-7.5a1.5 1.5 0 012.1 0l.9.9a1.5 1.5 0 010 2.1L6 14H3v-3z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Sign deal
+          </button>
+          <button class="btn btn-warning" id="executeBtn" style="display:none" onclick="document.getElementById('executeDialog').classList.add('open')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 8l2 2 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 8v5a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1h7" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Execute sale
+          </button>
+          <div class="dropdown" id="exportDropdown">
+            <button class="btn btn-outline dropdown-toggle" id="exportBtn" type="button" aria-haspopup="true" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M14 10v3a1 1 0 01-1 1H3a1 1 0 01-1-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M5 7l3 3 3-3M8 10V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Export
+              <span class="caret" aria-hidden="true"></span>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <button class="dropdown-item" type="button" data-action="export-csv" role="menuitem">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M4 2h6l3 3v10a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M10 2v3h3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M6 10h6M6 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Export to Excel
+              </button>
+              <button class="dropdown-item" type="button" data-action="rating-report" role="menuitem">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M4 14V7M9 14V4M14 14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                Rating report
+              </button>
+              <button class="dropdown-item" type="button" data-action="cash-flow-report" role="menuitem">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M3 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11 5h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Cash flow report
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-scroll">
+
+        <!-- Overview -->
+        <section class="card">
+          <h2 class="card-title">Overview</h2>
+
+          <div class="overview-group">
+            <div class="overview-group-label" id="row1Label">At execution</div>
+            <div class="overview-grid">
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M3 12L14 5l11 7v1.5H3V12z" fill="#21AEDB"/>
+                    <rect x="5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="10" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="15.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="20.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="3" y="22.5" width="22" height="2" fill="#21AEDB"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Deal limit</span><span class="overview-value">₪10,000,000</span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="11" fill="#55A629"/>
+                    <g transform="translate(28,0) scale(-1,1)"><path d="M14 7v14M10.5 10h5a2.25 2.25 0 010 4.5h-3a2.25 2.25 0 000 4.5h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></g>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Facilities outstanding balance</span><span class="overview-value">₪8,240,000</span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="6" y="4" width="16" height="20" rx="2" fill="#21AEDB"/>
+                    <rect x="10" y="2.5" width="8" height="3.5" rx="1" fill="#1a8cb0"/>
+                    <path d="M9.5 11h9M9.5 15h9M9.5 19h6" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Unutilized amount</span><span class="overview-value">₪1,760,000</span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="5" y="4" width="18" height="20" rx="2" fill="#FDB528"/>
+                    <path d="M9 10h10M9 14h10M9 18h7" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Total facilities</span><span class="overview-value">3</span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="6" y="4" width="16" height="20" rx="2" fill="#21AEDB"/>
+                    <rect x="10" y="2.5" width="8" height="3.5" rx="1" fill="#1a8cb0"/>
+                    <path d="M9.5 11h9M9.5 15h9M9.5 19h6" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Total loans</span><span class="overview-value">47</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-group" id="currentStatsRow">
+            <div class="overview-group-label">Current</div>
+            <div class="overview-grid cols-4">
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="11" fill="#55A629"/>
+                    <g transform="translate(28,0) scale(-1,1)"><path d="M14 7v14M10.5 10h5a2.25 2.25 0 010 4.5h-3a2.25 2.25 0 000 4.5h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></g>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Facilities outstanding balance</span><span class="overview-value" id="outstandingVal">₪8,412,300</span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M14 3L26 24H2L14 3z" fill="#BF2F16"/>
+                    <rect x="13" y="11" width="2" height="7" rx="1" fill="white"/>
+                    <circle cx="14" cy="20.5" r="1.2" fill="white"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Overdue balance</span><span class="overview-value">₪34,200 <span class="pct">(0.4%)</span></span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M3 12L14 5l11 7v1.5H3V12z" fill="#21AEDB"/>
+                    <rect x="5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="10" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="15.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="20.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                    <rect x="3" y="22.5" width="22" height="2" fill="#21AEDB"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Active facilities</span><span class="overview-value">3</span></div>
+              </div>
+              <div class="overview-item">
+                <div class="overview-icon">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="3" y="6" width="22" height="19" rx="2" fill="#FDB528"/>
+                    <rect x="3" y="6" width="22" height="5" fill="#e09e1f"/>
+                    <rect x="8" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/>
+                    <rect x="18" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/>
+                    <path d="M10 17.5l2.5 2.5 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="overview-text"><span class="overview-label">Last loan repayment date</span><span class="overview-value">01.08.2041</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Deal details -->
+        <section class="card">
+          <h2 class="card-title">Deal details</h2>
+          <div class="ro-grid">
+            <div class="ro-field">
+              <span class="ro-label">Deal name</span>
+              <span class="ro-value" id="dealNameValue">Meridian Sale Q1 2024</span>
+            </div>
+            <div class="ro-field">
+              <span class="ro-label">Deal limit</span>
+              <span class="ro-value" id="dealLimitValue">8,500,000</span>
+            </div>
+            <div class="ro-field" id="saleValueDateField">
+              <span class="ro-label">Sale value date</span>
+              <span class="ro-value" id="saleValueDateValue">15.03.2024</span>
+              <input type="date" class="ro-value-input" id="saleValueDateInput" value="2024-03-15" style="display:none" />
+            </div>
+            <div class="ro-field" id="signedDateField" style="display:none">
+              <span class="ro-label">Signed date</span>
+              <span class="ro-value" id="signedDateValue">15.03.2024</span>
+              <input type="date" class="ro-value-input" id="signedDateInput" value="2024-03-15" style="display:none" />
+            </div>
+            <div class="ro-field ro-field-full">
+              <span class="ro-label">Description</span>
+              <span class="ro-value" id="dealDescValue">Q1 2024 secondary sale of non-performing mortgage-backed loans to Meridian Capital. Portfolio includes 1,240 facilities across retail and SME segments.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pools -->
+        <section class="card">
+          <h2 class="card-title">Pools</h2>
+          <div class="pool-row">
+            <div class="pool-field">
+              <div class="field ro has-value">
+                <fieldset></fieldset>
+                <select id="currentPool" disabled>
+                  <option value="">Select pool</option>
+                  <option selected>Atlas Main Pool (Atlas Capital 100%) — Default</option>
+                  <option>Meridian 2024 Pool (Meridian Financial 90%)</option>
+                  <option>Beacon 2024 Pool (Beacon Ltd 100%)</option>
+                  <option>Multi-owner Pool (Meridian Financial 50%)</option>
+                  <option>Summit Pool Q3 (Summit Capital 100%)</option>
+                </select>
+                <label for="currentPool">Current pool <span class="req">*</span></label>
+              </div>
+            </div>
+            <div class="pool-arrow">
+              <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
+                <path d="M2 9h17M14 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="pool-field">
+              <div class="field ro has-value">
+                <fieldset></fieldset>
+                <select id="buyerPool" disabled>
+                  <option value="">Select active pool</option>
+                  <option>Atlas Main Pool (Atlas Capital 100%) — Default</option>
+                  <option selected>Meridian 2024 Pool (Meridian Financial 90%)</option>
+                  <option>Beacon 2024 Pool (Beacon Ltd 100%)</option>
+                  <option>Multi-owner Pool (Meridian Financial 50%)</option>
+                  <option>Summit Pool Q3 (Summit Capital 100%)</option>
+                </select>
+                <label for="buyerPool">Buyer pool <span class="req">*</span></label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Deal facilities -->
+        <section class="card">
+          <div class="warning-banner" id="limitWarning">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11" r="0.8" fill="currentColor"/></svg>
+            Facilities balance exceeds the deal limit. This is for reference only — you can still proceed with the deal.
+          </div>
+          <div class="sub-hdr">
+            <div class="sub-title">Deal facilities</div>
+            <button class="btn-add-facility" id="addFacilityBtn" style="display:none" onclick="document.getElementById('selectorModal').classList.add('open')">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Add facilities
+            </button>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><span class="mini-label">Deal limit</span><span class="mini-val blue">₪10,000,000</span></div>
+            <div class="mini-stat"><span class="mini-label">Facilities outstanding balance</span><span class="mini-val">₪8,240,000</span></div>
+            <div class="mini-stat"><span class="mini-label">Unutilized amount</span><span class="mini-val green">₪1,760,000</span></div>
+            <div class="mini-stat"><span class="mini-label">Total facilities</span><span class="mini-val">3</span></div>
+            <div class="mini-stat"><span class="mini-label">Total loans</span><span class="mini-val">47</span></div>
+          </div>
+          <table class="fac-table">
+            <thead>
+              <tr>
+                <th style="width:90px">ID</th>
+                <th>Reference name</th>
+                <th style="width:170px">Outstanding balance</th>
+                <th style="width:80px">LTV</th>
+                <th style="width:180px">Status</th>
+                <th style="width:60px; text-align:center; display:none" id="delFacHdr">Del</th>
+              </tr>
+            </thead>
+            <tbody id="facilityRows">
+              <tr>
+                <td><span class="fac-id">F-1042</span></td>
+                <td>New apartment — Tel Aviv</td>
+                <td>₪2,450,000</td>
+                <td>62%</td>
+                <td><span class="fac-status">Active</span></td>
+                <td style="text-align:center; display:none">
+                  <button class="delbtn" onclick="removeRow(this)">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M6.5 4V2.5a1 1 0 011-1h1a1 1 0 011 1V4M5 4l.5 9a1 1 0 001 1h3a1 1 0 001-1L11 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="fac-id">F-1087</span></td>
+                <td>Renovation — Haifa</td>
+                <td>₪3,100,000</td>
+                <td>55%</td>
+                <td><span class="fac-status">Active</span></td>
+                <td style="text-align:center; display:none">
+                  <button class="delbtn" onclick="removeRow(this)">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M6.5 4V2.5a1 1 0 011-1h1a1 1 0 011 1V4M5 4l.5 9a1 1 0 001 1h3a1 1 0 001-1L11 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="fac-id">F-1203</span></td>
+                <td>New house — Jerusalem</td>
+                <td>₪2,690,000</td>
+                <td>71%</td>
+                <td>
+                  <span class="fac-status">Active</span>
+                  <span class="warn-badge">⚠ Collateral</span>
+                </td>
+                <td style="text-align:center; display:none">
+                  <button class="delbtn" onclick="removeRow(this)">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M6.5 4V2.5a1 1 0 011-1h1a1 1 0 011 1V4M5 4l.5 9a1 1 0 001 1h3a1 1 0 001-1L11 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Footer (scrolls with content) -->
+        <footer class="footer">
+          <span class="footer-label">Powered by</span>
+          <div class="footer-logo"><img src="assets/logo.svg" alt="Partake" /></div>
+        </footer>
+
+      </div><!-- /main-scroll -->
+    </main>
+  </div><!-- /app-body -->
+
+  <!-- Facility selector modal -->
+  <div class="modal-overlay" id="selectorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Add facilities</span>
+        <button class="modal-close" onclick="document.getElementById('selectorModal').classList.remove('open')">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-stats">
+        <div class="modal-stat"><span class="ms-label">Deal limit</span><span class="ms-val blue">₪10,000,000</span></div>
+        <div class="modal-stat"><span class="ms-label">Facilities outstanding balance</span><span class="ms-val">₪8,240,000</span></div>
+        <div class="modal-stat"><span class="ms-label">Unutilized amount</span><span class="ms-val green">₪1,760,000</span></div>
+        <div class="modal-stat"><span class="ms-label">Total facilities</span><span class="ms-val">3</span></div>
+        <div class="modal-stat"><span class="ms-label">Total loans</span><span class="ms-val">47</span></div>
+      </div>
+      <div class="modal-filters">
+        <div class="modal-filter"><label>Facility ID</label><input type="text" placeholder="e.g. 1042" /></div>
+        <div class="modal-filter"><label>Reference name</label><input type="text" placeholder="Search by name" /></div>
+        <div class="modal-filter">
+          <label>Outstanding balance</label>
+          <div class="range-row"><input type="number" placeholder="Min" /><span class="range-sep">—</span><input type="number" placeholder="Max" /></div>
+        </div>
+        <div class="modal-filter">
+          <label>LTV range</label>
+          <div class="range-row"><input type="number" placeholder="Min %" /><span class="range-sep">—</span><input type="number" placeholder="Max %" /></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th style="width:40px"></th>
+              <th style="width:90px">ID</th>
+              <th>Reference name</th>
+              <th style="width:170px">Outstanding balance</th>
+              <th style="width:80px">LTV</th>
+              <th style="width:100px">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="toggleSelect(this, event)"><td><input type="checkbox" class="chk"/></td><td><span class="fac-id">F-1310</span></td><td>Commercial property — Herzliya</td><td>₪1,800,000</td><td>48%</td><td><span class="fac-status">Active</span></td></tr>
+            <tr onclick="toggleSelect(this, event)"><td><input type="checkbox" class="chk"/></td><td><span class="fac-id">F-1341</span></td><td>New apartment — Ramat Gan</td><td>₪2,200,000</td><td>65%</td><td><span class="fac-status">Active</span></td></tr>
+            <tr onclick="toggleSelect(this, event)"><td><input type="checkbox" class="chk"/></td><td><span class="fac-id">F-1388</span></td><td>Renovation — Be'er Sheva</td><td>₪980,000</td><td>52%</td><td><span class="fac-status">Active</span></td></tr>
+            <tr onclick="toggleSelect(this, event)"><td><input type="checkbox" class="chk"/></td><td><span class="fac-id">F-1402</span></td><td>New house — Netanya</td><td>₪3,400,000</td><td>70%</td><td><span class="fac-status">Active</span></td></tr>
+            <tr onclick="toggleSelect(this, event)"><td><input type="checkbox" class="chk"/></td><td><span class="fac-id">F-1455</span></td><td>Apartment — Rishon LeZion</td><td>₪1,560,000</td><td>58%</td><td><span class="fac-status">Active</span></td></tr>
+            <tr onclick="toggleSelect(this, event)"><td><input type="checkbox" class="chk"/></td><td><span class="fac-id">F-1489</span></td><td>New apartment — Petah Tikva</td><td>₪2,100,000</td><td>61%</td><td><span class="fac-status">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="document.getElementById('selectorModal').classList.remove('open')">Close</button>
+        <button class="btn btn-primary" onclick="document.getElementById('selectorModal').classList.remove('open')">Add selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel-deal status-change dialog (→ Cancelled) -->
+  <div class="cx-dialog-overlay" id="cancelDealDialog" role="dialog" aria-modal="true" aria-labelledby="cancelDealDialogTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="cancelDealDialogClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="cancelDealDialogTitle">Cancel this deal?</h3>
+      <p class="cx-dialog-body">This deal will be moved to Cancelled status and can no longer be edited or executed.</p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary" id="cancelDealKeep">Keep draft</button>
+        <button type="button" class="cx-btn cx-btn-danger-outline" id="cancelDealConfirm">Cancel deal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign deal confirmation dialog (baseline cx-dialog pattern) -->
+  <div class="cx-dialog-overlay" id="signDialog" role="dialog" aria-modal="true" aria-labelledby="signDialogTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="signDialogClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="signDialogTitle">Sign this deal?</h3>
+      <p class="cx-dialog-body">
+        <strong id="signDialogDealName">This deal</strong> will be signed. All selected facilities will be locked to this deal and removed from any other Draft deals. <strong>This action is irreversible.</strong> Do you want to proceed?
+      </p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary-outline" id="signDialogCancel">Cancel</button>
+        <button type="button" class="cx-btn cx-btn-primary" id="signDialogConfirm">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Execute sale confirmation dialog (baseline cx-dialog pattern) -->
+  <div class="cx-dialog-overlay" id="executeDialog" role="dialog" aria-modal="true" aria-labelledby="executeDialogTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="executeDialogClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="executeDialogTitle">Execute sale</h3>
+      <p class="cx-dialog-body">
+        <strong>3 facilities</strong> from <strong>Atlas Main Pool</strong> will be permanently transferred to <strong>Meridian 2024 Pool</strong>. This action is irreversible. Do you want to proceed?
+      </p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary-outline" id="executeDialogCancel">Cancel</button>
+        <button type="button" class="cx-btn cx-btn-warning-outline" id="executeDialogConfirm">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSelect(row, event) {
+      const chk = row.querySelector('input[type="checkbox"]');
+      if (!event || event.target !== chk) {
+        chk.checked = !chk.checked;
+      }
+      row.classList.toggle('selected', chk.checked);
+    }
+    function removeRow(btn) { btn.closest('tr').remove(); }
+
+    // Inject each field's label text into its <legend> so the border
+    // gets notched around the floating label (Material outlined).
+    document.querySelectorAll('.field').forEach((field) => {
+      const fieldset = field.querySelector('fieldset');
+      const label = field.querySelector('label');
+      if (!fieldset || !label) return;
+      let legend = fieldset.querySelector('legend');
+      if (!legend) {
+        legend = document.createElement('legend');
+        fieldset.appendChild(legend);
+      }
+      legend.textContent = label.textContent.trim();
+    });
+
+    // Track value so consumers can still query `.has-value` if needed.
+    // <select> always renders something, so keep its label floated.
+    document.querySelectorAll('.field input, .field select').forEach((el) => {
+      const field = el.closest('.field');
+      const isSelect = el.tagName === 'SELECT';
+      const sync = () => {
+        const hasValue = isSelect ? true : (!!el.value && el.value.length > 0);
+        field.classList.toggle('has-value', hasValue);
+      };
+      el.addEventListener('input', sync);
+      el.addEventListener('change', sync);
+      sync();
+    });
+
+    // Save → navigate to the filled (review) view
+    document.getElementById('saveBtn')?.addEventListener('click', () => {
+      location.href = 'sale-deal-filled.html';
+    });
+    document.getElementById('cancelBtn')?.addEventListener('click', () => {
+      location.href = 'sale-deals.html';
+    });
+
+    // Export dropdown — toggle on click, close on outside click / Escape / item select
+    (function initExportDropdown() {
+      const dropdown = document.getElementById('exportDropdown');
+      if (!dropdown) return;
+      const toggle = dropdown.querySelector('.dropdown-toggle');
+      const close = () => {
+        dropdown.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+      const open = () => {
+        dropdown.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+      };
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.contains('open') ? close() : open();
+      });
+      dropdown.querySelectorAll('.dropdown-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const action = item.getAttribute('data-action');
+          console.log('Export action:', action);
+          close();
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target)) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    })();
+
+    // Transition this deal into Processing state. Persisted so sale-deals.html
+    // picks up the new status on its next render.
+    function markDealProcessing() {
+      try { localStorage.setItem('meridianDealStatus', 'processing'); } catch (e) {}
+      applyProcessingBadge();
+      const overlay = document.getElementById('executeDialog');
+      if (overlay) overlay.classList.remove('open');
+      const execBtn = document.getElementById('executeBtn');
+      if (execBtn) execBtn.style.display = 'none';
+    }
+
+    function applyProcessingBadge() {
+      const badge = document.getElementById('statusBadge');
+      if (!badge) return;
+      badge.classList.remove('active', 'draft', 'signed');
+      badge.classList.add('processing');
+      badge.textContent = 'Processing';
+      applyProcessingOverview();
+      syncActionButtons();
+    }
+
+    // Processing state collapses the Overview to the single default row:
+    // hide the "At execution" group label and the Current stats group so
+    // only the Deal limit / Facilities outstanding / Unutilized / Facilities
+    // count / Total loans row is visible.
+    function applyProcessingOverview() {
+      const row1Label = document.getElementById('row1Label');
+      const currentStatsRow = document.getElementById('currentStatsRow');
+      if (row1Label) {
+        row1Label.style.display = 'none';
+        // Drop the reserved 92px label column so the stats grid spans full width.
+        row1Label.parentElement?.classList.add('no-label');
+      }
+      if (currentStatsRow) currentStatsRow.style.display = 'none';
+    }
+
+    // The header badge defaults to "Active" (set in the markup). Clear any
+    // lingering Processing flag from a previous session so the page always
+    // lands in Active state unless overridden via the ?status= URL param.
+    try { localStorage.removeItem('meridianDealStatus'); } catch (e) {}
+
+    // Sign deal vs Execute sale visibility — driven by the badge class, the
+    // single source of truth. Draft → "Sign deal" only. Signed → "Execute
+    // sale" only. Any other status → neither. The two never appear together.
+    function syncActionButtons() {
+      const badge = document.getElementById('statusBadge');
+      const signBtn = document.getElementById('signBtn');
+      const execBtn = document.getElementById('executeBtn');
+      if (!badge) return;
+      const isDraft = badge.classList.contains('draft');
+      const isSigned = badge.classList.contains('signed');
+      if (signBtn) signBtn.style.display = isDraft ? 'inline-flex' : 'none';
+      if (execBtn) execBtn.style.display = isSigned ? 'inline-flex' : 'none';
+      // Signed date is shown once the deal is Signed and for every status
+      // after it (Processing / Active / Closed) — hidden in Draft / Failed
+      // / Cancelled.
+      const signedDateField = document.getElementById('signedDateField');
+      if (signedDateField) {
+        const showSignedDate = ['signed', 'processing', 'active', 'closed']
+          .some((s) => badge.classList.contains(s));
+        signedDateField.style.display = showSignedDate ? '' : 'none';
+      }
+      // Sale value date AND Signed date are editable only while the deal is
+      // Signed; for any other status they stay read-only display.
+      const dateToggles = [
+        ['saleValueDateValue', 'saleValueDateInput'],
+        ['signedDateValue', 'signedDateInput'],
+      ];
+      dateToggles.forEach(([spanId, inputId]) => {
+        const span = document.getElementById(spanId);
+        const input = document.getElementById(inputId);
+        if (!span || !input) return;
+        span.style.display = isSigned ? 'none' : '';
+        input.style.display = isSigned ? '' : 'none';
+      });
+    }
+
+    // ── Sign deal confirmation ───────────────────────────────
+    function openSignDialog() {
+      const nameEl = document.getElementById('signDialogDealName');
+      const dealName = (document.getElementById('pageTitle')?.textContent || '').trim() || 'This deal';
+      if (nameEl) nameEl.textContent = dealName;
+      document.getElementById('signDialog')?.classList.add('open');
+    }
+    (function initSignDialog() {
+      const overlay = document.getElementById('signDialog');
+      if (!overlay) return;
+      const close = () => overlay.classList.remove('open');
+      document.getElementById('signDialogClose')?.addEventListener('click', close);
+      document.getElementById('signDialogCancel')?.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+      document.getElementById('signDialogConfirm')?.addEventListener('click', () => {
+        // Move the deal Draft → Signed: swap the badge, then re-sync so the
+        // Sign deal button hides and the Execute sale button appears.
+        const badge = document.getElementById('statusBadge');
+        if (badge) {
+          badge.classList.remove('draft', 'active', 'processing', 'failed', 'cancelled', 'closed');
+          badge.classList.add('signed');
+          badge.textContent = 'Signed';
+        }
+        syncActionButtons();
+        // Persist so the Sale Deals list shows this deal as Signed when the
+        // user navigates back via the title Back button.
+        try { localStorage.setItem('meridianDealStatus', 'signed'); } catch (e) {}
+        close();
+      });
+    })();
+
+    // ── Execute sale dialog wiring (cx-dialog baseline) ─────────
+    (function initExecuteDialog() {
+      const overlay = document.getElementById('executeDialog');
+      if (!overlay) return;
+      const btnClose = document.getElementById('executeDialogClose');
+      const btnCancel = document.getElementById('executeDialogCancel');
+      const btnConfirm = document.getElementById('executeDialogConfirm');
+      const close = () => overlay.classList.remove('open');
+      btnClose?.addEventListener('click', close);
+      btnCancel?.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+      btnConfirm?.addEventListener('click', () => markDealProcessing());
+    })();
+
+    // Cancel deal (→ Cancelled status) — separate confirmation dialog.
+    (function initCancelDealDialog() {
+      const overlay = document.getElementById('cancelDealDialog');
+      const trigger = document.getElementById('cancelDealBtn');
+      if (!overlay || !trigger) return;
+      const close = () => overlay.classList.remove('open');
+      trigger.addEventListener('click', () => overlay.classList.add('open'));
+      document.getElementById('cancelDealDialogClose')?.addEventListener('click', close);
+      document.getElementById('cancelDealKeep')?.addEventListener('click', close);
+      document.getElementById('cancelDealConfirm')?.addEventListener('click', () => {
+        close();
+        try { localStorage.setItem('meridianDealStatus', 'cancelled'); } catch (e) {}
+        location.href = 'sale-deals.html';
+      });
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+    })();
+
+    // Apply the deal name + status passed via the URL (from the sale-deals table).
+    // URL overrides the localStorage hydration above so the user lands on the
+    // exact row they clicked.
+    (function applyQueryParams() {
+      const params = new URLSearchParams(location.search);
+      const name = params.get('name');
+      const status = params.get('status');
+      if (name) {
+        const title = document.getElementById('pageTitle');
+        if (title) title.textContent = name;
+      }
+      if (status) {
+        const badge = document.getElementById('statusBadge');
+        if (badge) {
+          const key = status.toLowerCase();
+          badge.classList.remove('active', 'draft', 'signed', 'processing', 'failed', 'cancelled', 'closed');
+          badge.classList.add(key);
+          badge.textContent = status;
+          if (key === 'processing') applyProcessingOverview();
+          if (key === 'cancelled' || key === 'closed') {
+            const cancelBtn = document.getElementById('cancelDealBtn');
+            if (cancelBtn) cancelBtn.style.display = 'none';
+          }
+        }
+      }
+      // Reflect Sign deal / Execute sale visibility for the resolved status.
+      syncActionButtons();
+    })();
+
+  </script>
+</body>
+</html>

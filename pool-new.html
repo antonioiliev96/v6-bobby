@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Pool — Partake</title>
+  <link rel="stylesheet" href="tokens/partake-variables.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top header ────────────────────────────────────────── */
+    .top-header {
+      background: var(--bg-white);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .logo img { display: block; height: 36px; width: 142px; }
+    .user-menu { position: relative; width: 40px; height: 40px; }
+    .user-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      background: #DCE7FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-primary);
+    }
+    .user-avatar img { width: 100%; height: 100%; display: block; }
+    .user-chevron {
+      position: absolute; bottom: 0; right: -8px;
+      width: 18px; height: 18px;
+      background: var(--bg-white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Body layout ──────────────────────────────────────── */
+    .app-body { display: flex; flex: 1; overflow: hidden; }
+
+    /* ── Sidebar ──────────────────────────────────────────── */
+    .sidebar {
+      width: 251px;
+      flex-shrink: 0;
+      background: var(--bg-page);
+      border-right: 1px solid var(--border-color);
+      overflow-y: auto;
+      padding: 16px 8px 16px 16px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .sidebar-top-bar {
+      display: flex; align-items: center;
+      padding-bottom: 5px; padding-top: 8px;
+      border-bottom: 1px solid var(--divider-color);
+    }
+    .sidebar-menu-btn {
+      width: 30px; height: 30px;
+      border: none; background: none;
+      border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; }
+    .nav-item > .nav-btn {
+      width: 100%;
+      display: flex; align-items: center;
+      height: 41px;
+      padding: 0 4px 0 8px;
+      border: none; background: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit; font-size: 14px; font-weight: 400;
+      gap: 4px;
+    }
+    .nav-btn .nav-label { flex: 1; text-align: left; }
+    .nav-btn .nav-chevron {
+      width: 7px; height: 7px;
+      border-right: 2px solid var(--text-primary);
+      border-bottom: 2px solid var(--text-primary);
+      transform: rotate(45deg);
+      opacity: 0.87;
+      flex-shrink: 0;
+    }
+    .nav-btn .nav-chevron.open {
+      transform: rotate(-135deg);
+      border-color: var(--brand-primary);
+    }
+    .nav-btn.active-section { color: var(--brand-primary); font-weight: 700; }
+    .nav-icon {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: inherit;
+    }
+    .nav-subitems {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 8px 0 15px 0;
+    }
+    .nav-subitems a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 8px 8px 20px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 14px; font-weight: 400;
+      color: rgba(50, 71, 92, 0.87);
+      transition: background 0.15s;
+    }
+    .nav-subitems a:hover { background: var(--bg-selected); }
+    .nav-subitems a.active {
+      background: var(--active-link-bg);
+      color: var(--brand-primary);
+      font-weight: 700;
+    }
+
+    /* ── Main content ─────────────────────────────────────── */
+    .main-content {
+      flex: 1;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-page);
+    }
+
+    /* Sticky page header */
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 24px 10px;
+      background: var(--bg-page);
+      flex-shrink: 0;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .page-title-group { display: flex; align-items: center; gap: 10px; }
+    .back-btn {
+      width: 34px; height: 34px;
+      border-radius: 17px;
+      background: rgba(0, 80, 207, 0.1);
+      box-shadow: 0 2px 6px 0 rgba(0, 80, 207, 0.25);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--brand-primary);
+      transition: background 0.15s;
+    }
+    .back-btn:hover { background: rgba(0, 80, 207, 0.2); }
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 36px;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .draft-badge,
+    .active-badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 10px;
+      margin-left: 8px;
+      color: var(--bg-white);
+      border-radius: 16px;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .draft-badge { background: var(--status-warning); }
+    .active-badge { background: var(--status-success); }
+
+    .page-actions { display: flex; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 28px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      height: 38px;
+      background: transparent;
+      color: rgba(50, 71, 92, 0.87);
+      border-color: rgba(50, 71, 92, 0.3);
+      letter-spacing: 1.2px;
+      padding: 0 21px;
+      min-width: 64px;
+    }
+    .btn-ghost:hover { background: rgba(50, 71, 92, 0.04); }
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--bg-white);
+      box-shadow: var(--shadow-lg);
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-success {
+      background: var(--status-success);
+      color: var(--bg-white);
+      box-shadow: 0 2px 6px 0 rgba(76, 175, 80, 0.35);
+      letter-spacing: 0.3px;
+    }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-success .btn-icon { display: inline-flex; margin-right: 2px; }
+
+    /* Saved badge — neutral blue (after Save, before Activate) */
+    .saved-badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 10px;
+      margin-left: 8px;
+      color: var(--bg-white);
+      background: var(--brand-primary);
+      border-radius: 16px;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    /* Scrollable body */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 24px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 20px 24px 30px;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 36px;
+    }
+    .card-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.96px;
+      line-height: 18px;
+      text-transform: uppercase;
+      margin-top: 24px;
+    }
+    .card + .card { margin-top: 0; }
+
+    /* ── Form fields (Material-style outlined) ────────────── */
+    .field-grid {
+      display: grid;
+      gap: 32px;
+      margin-top: 20px;
+    }
+    .field-grid.cols-2 { grid-template-columns: 1fr 2fr; }
+    .field-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .field-grid.single-col { grid-template-columns: 1fr; max-width: 368.75px; }
+
+    /* Material outlined field (MagicPath-inspired colors).
+       - Empty + unfocused: label rests inside the input, 1px gray border.
+       - Focused or filled: label floats up to notch the top border.
+       - Border is neutral gray when idle/filled; only focus turns it brand blue + 2px.
+       - Label color stays steady (rgba(0,0,0,0.54)); no color change on focus. */
+    .field {
+      position: relative;
+      height: 44px;
+    }
+    .field fieldset {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(0, 0, 0, 0.38);
+      border-radius: 6px;
+      pointer-events: none;
+      padding: 0 8px;
+      margin: 0;
+      transition: border-color 150ms ease, border-width 150ms ease;
+    }
+    .field fieldset legend {
+      margin-left: 8px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      height: 12px;
+      visibility: hidden;
+      white-space: nowrap;
+      max-width: 0.01px;
+      transition: max-width 80ms ease-in, padding 80ms ease-in;
+    }
+    .field:focus-within fieldset legend,
+    .field.has-value fieldset legend {
+      max-width: 220px;
+      padding: 0 4px;
+      transition: max-width 120ms ease-out 40ms, padding 120ms ease-out 40ms;
+    }
+    .field label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      transform-origin: top left;
+      font-size: 16px;
+      line-height: 24px;
+      color: rgba(0, 0, 0, 0.54);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 150ms ease, top 150ms ease, left 150ms ease;
+    }
+    .field:focus-within label,
+    .field.has-value label {
+      top: 0;
+      left: 12px;
+      transform: scale(0.75) translateY(-12px);
+    }
+    .field label .req { color: var(--status-error); }
+
+    /* ── Toggle switch ─────────────────────────────────────── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: #D1D5DB;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch input:checked + .toggle-track { background: var(--brand-primary); }
+    .toggle-switch input:checked + .toggle-track::after { transform: translateX(18px); }
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-hint {
+      font-size: 12px;
+      color: var(--text-primary);
+      margin-left: 2px;
+    }
+    .field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 20px;
+      color: rgba(0, 0, 0, 0.87);
+      position: relative;
+      z-index: 1;
+    }
+    .field:focus-within fieldset {
+      border-color: var(--brand-primary);
+      border-width: 2px;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(50, 71, 92, 0.07);
+      margin: 30px 0 0;
+    }
+
+    /* ── Overview card (edit-existing mode only) ───────────── */
+    .overview-card { display: none; }
+    body.edit-mode .overview-card { display: block; }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 16px;
+    }
+    .overview-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 21px 8px 20px;
+      min-height: 60px;
+      position: relative;
+    }
+    .overview-item + .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 10%;
+      height: 80%;
+      width: 1px;
+      background: #d2d7db;
+    }
+    .overview-icon {
+      width: 44px; height: 44px;
+      border-radius: 22px;
+      background: rgba(50, 71, 92, 0.05);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .overview-icon svg { width: 28px; height: 28px; display: block; }
+    .overview-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .overview-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: #84919d;
+      line-height: 18px;
+    }
+    .overview-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #32475c;
+      line-height: 26px;
+    }
+
+    /* Financial Source — two columns */
+    .fs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .fs-col { min-width: 0; }
+    .fs-col + .fs-col {
+      padding-left: 40px;
+      border-left: 1px solid rgba(50, 71, 92, 0.07);
+    }
+    .fs-col .card-section-label { margin-bottom: 0; }
+    .fs-col .field-grid { margin-top: 20px; }
+    .fs-col .field-grid.single-col { max-width: none; }
+    .fs-col .field-grid.cols-2-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* ── Pool Owners table ───────────────────────────────── */
+    .owners-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* Read-only Pool Owners (edit-existing mode) */
+    .owners-view { padding: 20px 24px 16px; }
+    .owners-view .card-section-label { margin-bottom: 14px; }
+    .owners-table { width: 100%; border-collapse: collapse; }
+    .owners-table thead tr {
+      background: var(--table-header-bg);
+      border-bottom: 1px solid var(--table-header-border);
+    }
+    .owners-table th {
+      height: 48px;
+      padding: 0 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-heading);
+      white-space: nowrap;
+    }
+    .owners-table tbody tr { border-bottom: 1px solid rgba(50, 71, 92, 0.08); }
+    .owners-table tbody tr:last-child { border-bottom: none; }
+    .owners-table td {
+      height: 56px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .owners-table .owner-name-cell {
+      font-weight: 600;
+      color: var(--brand-primary);
+    }
+    /* Grid mirrors the owners-table columns so "Total: 100%" lands directly
+       under the Ownership % column, visually in line with the row values. */
+    .owners-total-row {
+      display: grid;
+      grid-template-columns: 1fr 180px 130px 180px 220px;
+      align-items: center;
+      padding: 16px 0 4px;
+      font-size: 14px;
+    }
+    .owners-total-label {
+      grid-column: 2;
+      justify-self: end;
+      padding-right: 8px;
+      color: var(--text-subtitle);
+      font-weight: 500;
+    }
+    .owners-total-value {
+      grid-column: 3;
+      justify-self: start;
+      padding-left: 16px;
+      color: var(--status-success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.edit-mode .owners-edit { display: none; }
+    body:not(.edit-mode) .owners-view { display: none; }
+    .owners-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px 16px;
+    }
+    .btn-add-owner {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px;
+      padding: 0 17px;
+      border: 1px solid rgba(0, 80, 207, 0.45);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--brand-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-add-owner:hover { background: var(--active-link-bg); }
+
+    .owners-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px 140px 200px 220px 52px;
+      gap: 0 20px;
+      padding: 0 24px;
+      align-items: center;
+    }
+
+    .owners-head {
+      background: var(--bg-gray);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      margin: 0 24px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px 140px 200px 220px 52px;
+      gap: 0 20px;
+      height: 44px;
+      transition: opacity 0.15s;
+    }
+    .owners-head.is-disabled { opacity: 0.55; }
+
+    .owners-empty {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 24px;
+      padding: 22px 24px;
+      border: 1px dashed rgba(50, 71, 92, 0.22);
+      border-top: none;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      color: var(--text-subtitle);
+      background: rgba(50, 71, 92, 0.02);
+    }
+    .owners-empty svg { color: rgba(50, 71, 92, 0.45); flex-shrink: 0; }
+    .owners-empty-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .owners-empty-hint { font-size: 13px; color: var(--text-subtitle); margin-top: 2px; }
+    .owners-empty-hint strong { color: var(--text-primary); font-weight: 600; }
+    .owners-rows:empty + .owners-empty { display: flex; }
+    .owners-rows:not(:empty) + .owners-empty { display: none; }
+    .owners-head > div {
+      padding: 0 12px;
+      display: flex; align-items: center; gap: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-heading);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+    .owners-head .req { color: var(--status-error); font-weight: 500; }
+
+    .owners-row {
+      padding: 10px 24px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px 140px 200px 220px 52px;
+      gap: 0 20px;
+      align-items: center;
+    }
+    .owners-row input {
+      height: 40px;
+      padding: 0 13px;
+      border: 1px solid rgba(0, 0, 0, 0.23);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+    .owners-row input:focus { border-color: var(--brand-primary); border-width: 2px; padding: 0 12px; }
+    .owners-row select {
+      height: 40px;
+      padding: 0 32px 0 13px;
+      border: 1px solid rgba(0, 0, 0, 0.23);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5l5 5 5-5' stroke='%2332475c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
+    .owners-row select:focus { border-color: var(--brand-primary); border-width: 2px; padding: 0 31px 0 12px; }
+    /* Owner name + Unique ID are always display-only: rendered as plain text,
+       never editable inline (only Ownership % and Accounting code are). */
+    .owners-row input.ro-cell,
+    .owners-row input.ro-cell:focus {
+      border-color: transparent;
+      background: transparent;
+      border-width: 1px;
+      padding: 0 13px;
+      cursor: default;
+    }
+    .btn-delete-row {
+      width: 34px; height: 34px;
+      background: none;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--status-error);
+      display: flex; align-items: center; justify-content: center;
+      justify-self: center;
+      transition: background 0.15s;
+    }
+    .btn-delete-row:hover {
+      background: rgba(211, 47, 47, 0.1);
+    }
+
+    .owners-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px 140px 200px 220px 52px;
+      gap: 0 20px;
+      padding: 15px 24px 20px;
+      border-top: 1px solid rgba(50, 71, 92, 0.08);
+      margin-top: 15px;
+      align-items: center;
+    }
+    .owners-footer .helper {
+      grid-column: 1 / span 2;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-subtitle);
+      line-height: 18px;
+    }
+    .owners-footer .total {
+      grid-column: 3;
+      padding-left: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .total-label { font-size: 13px; color: var(--text-subtitle); }
+    .total-value { font-size: 13px; font-weight: 700; color: rgba(50, 71, 92, 0.87); display: inline-flex; align-items: center; gap: 4px; }
+    .total-value .check-mark { display: none; }
+    .total-value.is-complete { color: #1e7a3d; }
+    .total-value.is-complete .check-mark { display: inline-flex; color: #1e7a3d; }
+    .total-value.is-invalid { color: var(--status-error); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .footer {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      padding: 8px 0 0;
+      flex-shrink: 0;
+    }
+    .footer-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: rgba(50, 71, 92, 0.87);
+      letter-spacing: 0.3px;
+    }
+    .footer-logo img { display: block; height: 24px; width: 95px; }
+
+    /* ── Add Owner modal ─────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(50, 71, 92, 0.45);
+      z-index: 200;
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .add-owner-modal {
+      background: var(--bg-white);
+      border-radius: 8px;
+      box-shadow: 0 0 24px 1px rgba(50, 71, 92, 0.32);
+      width: 880px;
+      max-width: 100%;
+      padding: 24px 32px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .add-owner-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .add-owner-title {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 32px;
+      color: rgba(50, 71, 92, 0.87);
+      letter-spacing: 0.15px;
+    }
+    .add-owner-close {
+      width: 32px; height: 32px;
+      border: none; background: transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--brand-primary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .add-owner-close:hover { background: var(--active-link-bg); }
+
+    .add-owner-body { display: flex; flex-direction: column; gap: 8px; }
+    .add-owner-form {
+      display: flex; align-items: center; gap: 24px;
+      width: 100%;
+      height: 45px;
+    }
+
+    /* Material-outlined field inside the modal */
+    .add-owner-field {
+      position: relative;
+      flex: 1; min-width: 0;
+      height: 45px;
+      max-width: 364px;
+    }
+    .add-owner-field fieldset {
+      position: absolute; inset: 0;
+      border: 1px solid rgba(50, 71, 92, 0.22);
+      border-radius: 6px;
+      padding: 0 8px;
+      margin: 0;
+      pointer-events: none;
+      transition: border-color 150ms ease, border-width 150ms ease;
+    }
+    .add-owner-field fieldset legend {
+      margin-left: 8px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+      height: 12px;
+      visibility: hidden;
+      white-space: nowrap;
+      max-width: 0.01px;
+      transition: max-width 80ms ease-in, padding 80ms ease-in;
+    }
+    .add-owner-field:focus-within fieldset legend,
+    .add-owner-field.has-value fieldset legend {
+      max-width: 220px;
+      padding: 0 4px;
+      transition: max-width 120ms ease-out 40ms, padding 120ms ease-out 40ms;
+    }
+    .add-owner-field label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      transform-origin: top left;
+      font-size: 16px;
+      line-height: 24px;
+      color: rgba(50, 71, 92, 0.55);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 150ms ease, top 150ms ease, left 150ms ease, color 150ms ease;
+    }
+    .add-owner-field:focus-within label,
+    .add-owner-field.has-value label {
+      top: 0;
+      left: 12px;
+      transform: scale(0.75) translateY(-12px);
+    }
+    .add-owner-field:focus-within label {
+      color: var(--brand-primary);
+    }
+    .add-owner-field:focus-within fieldset {
+      border-color: var(--brand-primary);
+      border-width: 2px;
+    }
+    .add-owner-input {
+      width: 100%;
+      height: 45px;
+      padding: 0 16px;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      color: rgba(50, 71, 92, 0.87);
+      letter-spacing: 0.15px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-search-owner {
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 26px;
+      background: var(--brand-primary);
+      color: var(--bg-white);
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 26px;
+      letter-spacing: 0.46px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      text-transform: capitalize;
+      box-shadow: 0 1px 6px 2px rgba(50, 71, 92, 0.06), 0 2px 6px 1px rgba(50, 71, 92, 0.04), 0 1px 4px 2px rgba(50, 71, 92, 0.02);
+      transition: opacity 0.15s;
+    }
+    .btn-search-owner:hover { opacity: 0.92; }
+    .btn-search-owner:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-search-owner .icon-search,
+    .btn-search-owner .label-search { display: inline-flex; }
+    .btn-search-owner .icon-briefcase,
+    .btn-search-owner .icon-plus,
+    .btn-search-owner .label-add,
+    .btn-search-owner .label-create { display: none; }
+    .btn-search-owner.is-add .icon-search,
+    .btn-search-owner.is-add .label-search,
+    .btn-search-owner.is-create .icon-search,
+    .btn-search-owner.is-create .label-search { display: none; }
+    .btn-search-owner.is-add .icon-briefcase,
+    .btn-search-owner.is-add .label-add { display: inline-flex; }
+    .btn-search-owner.is-create .icon-plus,
+    .btn-search-owner.is-create .label-create { display: inline-flex; }
+
+    .owner-no-match {
+      display: none;
+      font-size: 12px;
+      line-height: 20px;
+      color: #6C7782;
+      letter-spacing: 0.4px;
+      padding-left: 16px;
+      max-width: 364px;
+    }
+    .owner-no-match.show { display: block; }
+
+    /* ── Create Owner modal ───────────────────────────────── */
+    .create-owner-body { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .create-owner-info {
+      display: flex; align-items: center;
+      background: #F1F4FA;
+      border-radius: 8px;
+      padding: 8px 0;
+      height: 63px;
+    }
+    .create-owner-info-cell {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 10px 10px 10px 10px;
+      width: 239px;
+    }
+    .create-owner-info-cell:first-child { padding: 10px 10px 10px 24px; }
+    .create-owner-info-label { font-size: 14px; line-height: 15px; color: #6C7782; font-weight: 400; }
+    .create-owner-info-value {
+      font-size: 14px; line-height: 15px; color: #212121; font-weight: 500;
+      letter-spacing: 0.25px; text-transform: uppercase;
+    }
+    .create-owner-info-cell.id .create-owner-info-value {
+      font-weight: 600; text-transform: none;
+    }
+    .create-owner-section-title {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 15px;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+      color: #32475C;
+      margin: 8px 0 0;
+      padding-top: 8px;
+    }
+    .create-owner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .create-owner-actions {
+      padding-top: 16px;
+      border-top: 1px solid rgba(50, 71, 92, 0.22);
+      display: flex; justify-content: flex-end; gap: 16px;
+      margin-top: 24px;
+    }
+    .btn-primary-modal {
+      height: 38px;
+      padding: 0 20px;
+      background: var(--brand-primary);
+      color: var(--bg-white);
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 24px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      min-width: 124px;
+      text-align: center;
+      transition: opacity 0.15s;
+      box-shadow: 0 1px 7px 1px rgba(50, 71, 92, 0.06), 0 3px 7px 1px rgba(50, 71, 92, 0.04), 0 1px 4px 2px rgba(50, 71, 92, 0.02);
+    }
+    .btn-primary-modal:hover:not(:disabled) { opacity: 0.92; }
+    .btn-primary-modal:disabled {
+      background: rgba(50, 71, 92, 0.12);
+      color: rgba(50, 71, 92, 0.38);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .create-owner-modal .field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 16px;
+      border: none;
+      background: transparent;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 20px;
+      color: rgba(0, 0, 0, 0.87);
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2332475C' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .owner-match-chip {
+      display: none;
+      align-items: center; gap: 8px;
+      height: 25px;
+      padding: 0 13px;
+      background: #f5fff9;
+      border: 1px solid #529e70;
+      border-radius: 36px;
+      color: #27864c;
+      font-size: 15px;
+      line-height: 1;
+      opacity: 0.9;
+      width: fit-content;
+    }
+    .owner-match-chip.show { display: inline-flex; }
+    .owner-match-chip svg { color: #27864c; }
+
+    .add-owner-foot {
+      padding-top: 16px;
+      border-top: 1px solid rgba(50, 71, 92, 0.22);
+      display: flex; justify-content: flex-end;
+    }
+    .btn-cancel-modal {
+      height: 38px;
+      padding: 0 20px;
+      background: transparent;
+      color: var(--brand-primary);
+      border: 1px solid rgba(102, 108, 255, 0.5);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 24px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      min-width: 124px;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .btn-cancel-modal:hover { background: var(--active-link-bg); }
+
+    .add-owner-error {
+      display: none;
+      font-size: 13px;
+      color: var(--status-error);
+      margin-top: -12px;
+    }
+    .add-owner-error.show { display: block; }
+
+    svg { display: block; flex-shrink: 0; }
+
+    @media (max-width: 1100px) {
+      .field-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fs-grid { grid-template-columns: 1fr; gap: 24px; }
+      .fs-col + .fs-col { padding-left: 0; border-left: none; padding-top: 24px; border-top: 1px solid rgba(50, 71, 92, 0.07); }
+      .overview-grid { grid-template-columns: repeat(3, 1fr); row-gap: 12px; }
+      .overview-item:nth-child(3n+1) + .overview-item::before { display: none; }
+    }
+    @media (max-width: 720px) {
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+      .overview-item + .overview-item::before { display: none; }
+    }
+    @media (max-width: 700px) {
+      .field-grid.cols-2,
+      .field-grid.cols-4,
+      .field-grid.cols-2-inner { grid-template-columns: 1fr; }
+      .owners-grid,
+      .owners-head,
+      .owners-row,
+      .owners-footer { grid-template-columns: 1fr; }
+    }
+
+    /* ── Baseline confirmation dialog (cx-dialog) ─────────────
+       Reusable confirmation overlay (see magicpath reference).
+       Title + body + two actions: primary (Go Back / Keep)
+       filled in brand blue, secondary (destructive) outlined
+       in red. Future dialogs should reuse this pattern. */
+    .cx-dialog-overlay {
+      position: fixed; inset: 0;
+      background: rgba(20, 30, 60, 0.28);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 1200;
+      padding: 24px;
+    }
+    .cx-dialog-overlay.open { display: flex; }
+    .cx-dialog {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 20px 48px rgba(15, 27, 55, 0.18), 0 4px 12px rgba(15, 27, 55, 0.08);
+      padding: 32px 36px 28px;
+      position: relative;
+      font-family: inherit;
+      animation: cxDialogIn 0.16s ease-out;
+    }
+    @keyframes cxDialogIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cx-dialog-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      width: 28px; height: 28px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: 0; border-radius: 4px;
+      color: var(--brand-primary, #0050cf);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cx-dialog-close:hover { background: rgba(0, 80, 207, 0.08); }
+    .cx-dialog-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #3b4a6b;
+      letter-spacing: -0.1px;
+    }
+    .cx-dialog-body {
+      margin: 0 0 28px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1f2a44;
+      max-width: 92%;
+    }
+    .cx-dialog-body strong { color: #0b1735; font-weight: 600; }
+    .cx-dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .cx-btn {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .cx-btn-primary {
+      background: var(--brand-primary, #0050cf);
+      color: #ffffff;
+      border: 1px solid var(--brand-primary, #0050cf);
+    }
+    .cx-btn-primary:hover { background: #003fa8; border-color: #003fa8; }
+    .cx-btn-primary-outline {
+      background: transparent;
+      color: var(--brand-primary, #0050cf);
+      border: 1px solid var(--brand-primary, #0050cf);
+    }
+    .cx-btn-primary-outline:hover { background: rgba(0, 80, 207, 0.08); }
+    .cx-btn-danger-outline {
+      background: transparent;
+      color: #e24c4b;
+      border: 1px solid #e24c4b;
+    }
+    .cx-btn-danger-outline:hover { background: rgba(226, 76, 75, 0.08); }
+    /* Accessible green (WCAG AA) — white on #15803D ≈ 5.36:1,
+       stronger than the stock success green while still
+       clearly reading as positive/confirmation. */
+    .cx-btn-success {
+      background: #15803D;
+      color: #ffffff;
+      border: 1px solid #15803D;
+    }
+    .cx-btn-success:hover { background: #0f6a31; border-color: #0f6a31; }
+    @media (max-width: 480px) {
+      .cx-dialog { padding: 24px 20px 20px; }
+      .cx-dialog-title { font-size: 20px; }
+      .cx-dialog-actions { flex-direction: column-reverse; }
+      .cx-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top header -->
+  <header class="top-header">
+    <div class="logo">
+      <img src="assets/logo.svg" alt="Partake" />
+    </div>
+    <div class="user-menu">
+      <div class="user-avatar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-label="User"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.5-3.4 3.4-5.5 7-5.5s6.5 2.1 7 5.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="user-chevron">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+          <path d="M2 3l2 2 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-top-bar">
+        <button class="sidebar-menu-btn" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5h14M3 10h8M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M17 7.5L14 10l3 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 2.5v1.5M10 16v1.5M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M2.5 10h1.5M16 10h1.5M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Operations</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn active-section">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="6" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 6V4.5A1.5 1.5 0 018.5 3h3A1.5 1.5 0 0113 4.5V6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 10.5h14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Facility Sales</span>
+            <span class="nav-chevron open"></span>
+          </button>
+          <div class="nav-subitems">
+            <a href="pools.html" class="active">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="10" cy="10" r="3" fill="currentColor"/>
+              </svg>
+              Pools
+            </a>
+            <a href="sale-deals.html">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="4" y="5" width="12" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="7" y="3" width="6" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7.5 11.5l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Sale deals
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <ellipse cx="10" cy="5" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 5v10c0 1.1 2.7 2 6 2s6-.9 6-2V5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 10c0 1.1 2.7 2 6 2s6-.9 6-2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Product Catalog</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M5 3h10a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Reference data</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.5L4 4.5v5c0 3.5 2.5 6.5 6 8 3.5-1.5 6-4.5 6-8v-5l-6-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M7.5 10l2 2 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Regulatory reports</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M8.8 2.6l-.3 1.4a6 6 0 00-1.4.8L5.7 4.2 4.2 5.7l.6 1.4a6 6 0 00-.8 1.4l-1.4.3v2.4l1.4.3a6 6 0 00.8 1.4l-.6 1.4 1.5 1.5 1.4-.6a6 6 0 001.4.8l.3 1.4h2.4l.3-1.4a6 6 0 001.4-.8l1.4.6 1.5-1.5-.6-1.4a6 6 0 00.8-1.4l1.4-.3V8.8l-1.4-.3a6 6 0 00-.8-1.4l.6-1.4-1.5-1.5-1.4.6a6 6 0 00-1.4-.8l-.3-1.4H8.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Configurations</span>
+            <span class="nav-chevron"></span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- Sticky page header -->
+      <div class="page-header">
+        <div class="page-title-group">
+          <button type="button" class="back-btn" id="backBtn" aria-label="Back to Pools">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h1 class="page-title">New Pool</h1>
+          <span class="draft-badge">Draft</span>
+        </div>
+        <div class="page-actions">
+          <button class="btn cx-btn-danger-outline" id="deletePoolBtn" style="display: none;">Delete Pool</button>
+          <button class="btn btn-primary" id="saveBtn">Save</button>
+          <button class="btn btn-success" id="activateBtn" style="display: none;">
+            <span class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Activate
+          </button>
+        </div>
+      </div>
+
+      <div class="main-scroll">
+
+        <!-- Overview (edit-existing mode only) -->
+        <section class="card overview-card">
+          <h2 class="card-title">Overview</h2>
+          <div class="overview-grid">
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="11" fill="#55A629"/>
+                  <g transform="translate(28,0) scale(-1,1)"><path d="M14 7v14M10.5 10h5a2.25 2.25 0 010 4.5h-3a2.25 2.25 0 000 4.5h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></g>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Facilities outstanding balance</span>
+                <span class="overview-value">12,450,000<span style="font-size: 12px; font-weight: 400; color: #84919d; margin-left: 2px;">₪</span></span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M14 3L26 24H2L14 3z" fill="#BF2F16"/>
+                  <rect x="13" y="11" width="2" height="7" rx="1" fill="white"/>
+                  <circle cx="14" cy="20.5" r="1.2" fill="white"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Overdue balance</span>
+                <span class="overview-value">34,200<span style="font-size: 12px; font-weight: 400; color: #84919d; margin-left: 2px;">₪</span></span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M3 12L14 5l11 7v1.5H3V12z" fill="#21AEDB"/>
+                  <rect x="5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="10" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="15.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="20.5" y="14" width="2.5" height="8" fill="#21AEDB"/>
+                  <rect x="3" y="22.5" width="22" height="2" fill="#21AEDB"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Total facilities</span>
+                <span class="overview-value">24</span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <rect x="6" y="4" width="16" height="20" rx="2" fill="#21AEDB"/>
+                  <rect x="10" y="2.5" width="8" height="3.5" rx="1" fill="#1a8cb0"/>
+                  <path d="M9.5 11h9M9.5 15h9M9.5 19h6" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">Total loans</span>
+                <span class="overview-value">47</span>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <rect x="3" y="6" width="22" height="19" rx="2" fill="#FDB528"/>
+                  <rect x="3" y="6" width="22" height="5" fill="#e09e1f"/>
+                  <rect x="8" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/>
+                  <rect x="18" y="3" width="2" height="6" rx="0.8" fill="#8a6314"/>
+                  <path d="M10 17.5l2.5 2.5 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="overview-text">
+                <span class="overview-label">First facility assigned</span>
+                <span class="overview-value">15.03.2024</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pool Details card -->
+        <section class="card">
+          <h2 class="card-title">Pool Details</h2>
+          <div class="field-grid cols-2">
+            <div class="field">
+              <fieldset></fieldset>
+              <input type="text" id="pool-name" />
+              <label for="pool-name">Pool Name <span class="req">*</span></label>
+            </div>
+            <div class="field">
+              <fieldset></fieldset>
+              <input type="text" id="description" />
+              <label for="description">Description <span class="req">*</span></label>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-switch">
+              <input type="checkbox" id="defaultPoolToggle" />
+              <span class="toggle-track"></span>
+            </label>
+            <label for="defaultPoolToggle" class="toggle-label">Default pool</label>
+            <span class="toggle-hint">New facilities will be automatically assigned to this pool upon origination.</span>
+          </div>
+        </section>
+
+        <!-- Pool Owners card -->
+        <section class="card owners-card">
+          <!-- Editable (create mode) -->
+          <div class="owners-edit">
+            <div class="owners-header">
+              <h2 class="card-title">Pool Owners</h2>
+              <button class="btn-add-owner" id="btnAddOwner" type="button">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Add owner
+              </button>
+            </div>
+
+            <div class="owners-head is-disabled">
+              <div>Owner Name <span class="req">*</span></div>
+              <div>Unique ID <span class="req">*</span></div>
+              <div>Ownership % <span class="req">*</span></div>
+              <div>Accounting Code</div>
+              <div>Credit bureau indicator</div>
+              <div>Del</div>
+            </div>
+
+            <div class="owners-rows" id="ownersRows"></div>
+
+            <div class="owners-empty" id="ownersEmpty">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div class="owners-empty-text">
+                <div class="owners-empty-title">No owners added yet</div>
+                <div class="owners-empty-hint">Click <strong>Add owner</strong> to search and add an owner to this pool.</div>
+              </div>
+            </div>
+
+            <div class="owners-footer">
+              <div class="helper">Total must equal 100% before the pool can be activated.</div>
+              <div class="total">
+                <span class="total-label">Total:</span>
+                <span class="total-value" id="ownersTotalValue">
+                  <span class="total-num">0%</span>
+                  <svg class="check-mark" width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" fill="currentColor"/>
+                    <path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Read-only (edit-existing mode) -->
+          <div class="owners-view">
+            <h2 class="card-title" style="margin-bottom: 12px;">Pool Owners</h2>
+            <table class="owners-table">
+              <thead>
+                <tr>
+                  <th>Owner Name</th>
+                  <th style="width: 180px;">Unique ID</th>
+                  <th style="width: 130px;">Ownership %</th>
+                  <th style="width: 180px;">Accounting Code</th>
+                  <th style="width: 220px;">Credit bureau indicator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="owner-name-cell">Meridian Financial Ltd</td>
+                  <td>MER-001</td>
+                  <td>50%</td>
+                  <td>ACC-MF-001</td>
+                  <td>BC (Banking corporation)</td>
+                </tr>
+                <tr>
+                  <td class="owner-name-cell">Atlas Capital Partners</td>
+                  <td>ATC-002</td>
+                  <td>30%</td>
+                  <td>ACC-AT-002</td>
+                  <td>CC (Debit card issuer)</td>
+                </tr>
+                <tr>
+                  <td class="owner-name-cell">Green Valley Holdings</td>
+                  <td>GVH-003</td>
+                  <td>20%</td>
+                  <td>ACC-GV-003</td>
+                  <td>PI (Institutional body)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="owners-total-row">
+              <span class="owners-total-label">Total:</span>
+              <span class="owners-total-value">
+                100%
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Financial Source card -->
+        <section class="card">
+          <h2 class="card-title">Financial Source</h2>
+
+          <div class="fs-grid">
+            <div class="fs-col">
+              <div class="card-section-label">Disbursement Details</div>
+              <div class="field-grid cols-2-inner">
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="d-ext-id" />
+                  <label for="d-ext-id">External ID</label>
+                </div>
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="d-inst-code" />
+                  <label for="d-inst-code">Institution Code <span class="req">*</span></label>
+                </div>
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="d-bank" />
+                  <label for="d-bank">Bank Number <span class="req">*</span></label>
+                </div>
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="d-branch" />
+                  <label for="d-branch">Branch Number <span class="req">*</span></label>
+                </div>
+              </div>
+              <div class="field-grid cols-2-inner">
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="d-account" />
+                  <label for="d-account">Account Number <span class="req">*</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="fs-col">
+              <div class="card-section-label">Repayment Details</div>
+              <div class="field-grid cols-2-inner">
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="r-ext-id" />
+                  <label for="r-ext-id">External ID</label>
+                </div>
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="r-inst-code" />
+                  <label for="r-inst-code">Institution Code <span class="req">*</span></label>
+                </div>
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="r-bank" />
+                  <label for="r-bank">Bank Number <span class="req">*</span></label>
+                </div>
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="r-branch" />
+                  <label for="r-branch">Branch Number <span class="req">*</span></label>
+                </div>
+              </div>
+              <div class="field-grid cols-2-inner">
+                <div class="field">
+                  <fieldset></fieldset>
+                  <input type="text" id="r-account" />
+                  <label for="r-account">Account Number <span class="req">*</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer (scrolls with content) -->
+        <footer class="footer">
+          <span class="footer-label">Powered by</span>
+          <div class="footer-logo">
+            <img src="assets/logo.svg" alt="Partake" />
+          </div>
+        </footer>
+
+      </div><!-- /main-scroll -->
+    </main>
+
+  </div><!-- /app-body -->
+
+  <!-- Create Owner modal -->
+  <div class="modal-overlay" id="createOwnerOverlay" role="dialog" aria-modal="true" aria-labelledby="createOwnerTitle">
+    <div class="add-owner-modal create-owner-modal">
+      <div class="add-owner-head">
+        <h3 class="add-owner-title" id="createOwnerTitle">Create Owner</h3>
+        <button class="add-owner-close" id="createOwnerClose" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="create-owner-body">
+        <div class="create-owner-info">
+          <div class="create-owner-info-cell">
+            <span class="create-owner-info-label">Type</span>
+            <span class="create-owner-info-value">Business</span>
+          </div>
+          <div class="create-owner-info-cell id">
+            <span class="create-owner-info-label">Unique ID</span>
+            <span class="create-owner-info-value" id="createOwnerUniqueId">—</span>
+          </div>
+        </div>
+        <h4 class="create-owner-section-title">About</h4>
+        <div class="create-owner-grid">
+          <div class="field"><fieldset></fieldset><label for="coCompanyName">Company name</label><input type="text" id="coCompanyName" /></div>
+          <div class="field"><fieldset></fieldset><label for="coLegalType">Legal type</label>
+            <select id="coLegalType">
+              <option value=""></option>
+              <option>Limited Liability Company (LLC)</option>
+              <option>Corporation</option>
+              <option>Partnership</option>
+              <option>Sole Proprietorship</option>
+              <option>Trust</option>
+            </select>
+          </div>
+          <div class="field"><fieldset></fieldset><label for="coTaxNumber">Tax number of Company</label><input type="text" id="coTaxNumber" /></div>
+        </div>
+      </div>
+      <div class="create-owner-actions">
+        <button class="btn-cancel-modal" id="btnCancelCreateOwner" type="button">Cancel</button>
+        <button class="btn-primary-modal" id="btnAddCreatedOwner" type="button" disabled>Add Owner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Owner modal -->
+  <div class="modal-overlay" id="addOwnerOverlay" role="dialog" aria-modal="true" aria-labelledby="addOwnerTitle">
+    <div class="add-owner-modal">
+      <div class="add-owner-head">
+        <h3 class="add-owner-title" id="addOwnerTitle">Add Owner</h3>
+        <button class="add-owner-close" id="addOwnerClose" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="add-owner-body">
+        <div class="add-owner-form">
+          <div class="add-owner-field" id="ownerField">
+            <fieldset><legend>Unique identifier</legend></fieldset>
+            <label for="ownerSearchInput">Unique identifier</label>
+            <input type="text" id="ownerSearchInput" class="add-owner-input" autocomplete="off" />
+          </div>
+          <button class="btn-search-owner" id="btnSearchOwner" type="button">
+            <span class="icon-search">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="icon-briefcase">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M3 13h18" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <span class="icon-plus">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="label-search">Search Owner</span>
+            <span class="label-add">Add Owner</span>
+            <span class="label-create">Create Owner</span>
+          </button>
+        </div>
+        <div class="owner-match-chip" id="ownerMatchChip">
+          <span id="ownerMatchName">Owner name</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="currentColor"/>
+            <path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#f5fff9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="owner-no-match" id="ownerNoMatch">No matching results. Do you want to create a new party?</div>
+        <div class="add-owner-error" id="ownerSearchError">No owner found for that identifier. Try MER-001, ATC-002, or GVH-003.</div>
+        <div class="add-owner-foot">
+          <button class="btn-cancel-modal" id="btnCancelAddOwner" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POOL_DATA = {
+      meridian: {
+        title: 'Meridian Capital 2025 Pool',
+        back: 'pool-active.html',
+        fields: {
+          'pool-name': 'Meridian Capital 2025 Pool',
+          'description': 'Diversified investment pool for institutional clients - FY 2025',
+          'd-ext-id': 'EXT-DSB-0042',
+          'd-inst-code': 'ABSA',
+          'd-bank': '632005',
+          'd-branch': '00132',
+          'd-account': '4083901122',
+          'r-ext-id': 'EXT-REP-0091',
+          'r-inst-code': 'FNB',
+          'r-bank': '250655',
+          'r-branch': '00251',
+          'r-account': '6271004438',
+        },
+      },
+    };
+
+    const MERIDIAN = POOL_DATA.meridian;
+
+    // Edit-existing mode: switches Pool Owners to read-only, prefills inputs,
+    // swaps badge to "Active", and wires Save to return to the view page.
+    const params = new URLSearchParams(location.search);
+    const editKey = params.get('edit');
+    const pool = editKey && POOL_DATA[editKey];
+    if (pool) {
+      document.body.classList.add('edit-mode');
+      const titleEl = document.querySelector('.page-title');
+      const badgeEl = document.querySelector('.draft-badge');
+      const backBtn = document.querySelector('.back-btn');
+      if (titleEl) titleEl.textContent = pool.title;
+      if (badgeEl) {
+        badgeEl.classList.remove('draft-badge');
+        badgeEl.classList.add('active-badge');
+        badgeEl.textContent = 'Active';
+      }
+      if (backBtn) backBtn.setAttribute('href', pool.back);
+      document.title = 'Edit Pool — Partake';
+
+      // Prefill inputs
+      Object.entries(pool.fields).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+
+      // Save → return to the view page
+      const saveBtn = document.getElementById('saveBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+      if (saveBtn) saveBtn.addEventListener('click', () => {
+        // When the Default pool toggle is on, confirm the default-pool change
+        // before completing the save.
+        (window.__guardDefaultPool || ((p) => p()))(() => {
+          const isDefault = document.getElementById('defaultPoolToggle')?.checked;
+          try { sessionStorage.setItem('poolIsDefault', isDefault ? '1' : '0'); } catch (e) {}
+          location.href = pool.back;
+        });
+      });
+      // Cancel is intercepted by the baseline cancel-confirmation dialog; expose
+      // the back URL so the dialog's "Discard" button knows where to go.
+      window.__poolBackUrl = pool.back;
+    } else {
+      // Create mode: Save simulates filling all fields with Meridian data,
+      // keeps the Draft badge, and reveals the green Activate button
+      // beside Save so the pool can be activated.
+      const saveBtn = document.getElementById('saveBtn');
+      const activateBtn = document.getElementById('activateBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      if (saveBtn) saveBtn.addEventListener('click', () => {
+        // When the Default pool toggle is on, confirm the default-pool change
+        // before completing the save.
+        (window.__guardDefaultPool || ((p) => p()))(() => {
+          Object.entries(MERIDIAN.fields).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.value = val;
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          });
+          const titleEl = document.querySelector('.page-title');
+          if (titleEl) titleEl.textContent = MERIDIAN.title;
+
+          // Populate Pool Owners with the same three owners shown on the
+          // active pool view (matches pool-active.html). Skip any that are
+          // already added so clicking Save multiple times is idempotent.
+          const defaultOwners = [
+            { id: 'MER-001', name: 'Meridian Financial Ltd', ownership: 50, acct: 'ACC-MF-001', cpt: 'BC' },
+            { id: 'ATC-002', name: 'Atlas Capital Partners', ownership: 30, acct: 'ACC-AT-002', cpt: 'CC' },
+            { id: 'GVH-003', name: 'Green Valley Holdings',  ownership: 20, acct: 'ACC-GV-003', cpt: 'PI' },
+          ];
+          const existingIds = ownersRows ? Array.from(
+            ownersRows.querySelectorAll('input[aria-label="Unique ID"]')
+          ).map((i) => i.value.toUpperCase()) : [];
+          defaultOwners.forEach((owner) => {
+            if (!existingIds.includes(owner.id.toUpperCase())) {
+              addOwnerRow(owner);
+            }
+          });
+
+          if (activateBtn) activateBtn.style.display = 'inline-flex';
+          const deletePoolBtn = document.getElementById('deletePoolBtn');
+          if (deletePoolBtn) deletePoolBtn.style.display = 'inline-flex';
+
+          // Mark the pool as created for this browser session so pools.html
+          // surfaces it in the main table. Scoped to sessionStorage so a new
+          // tab/session starts with the empty baseline again.
+          try { sessionStorage.setItem('showMeridianCapital2025', '1'); } catch (e) {}
+        });
+      });
+
+      // Activate → validate total ownership first. If it isn't exactly 100%,
+      // show the blocking error dialog instead of the confirmation dialog.
+      if (activateBtn) activateBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const rows = document.querySelectorAll('#ownersRows input[data-col="ownership"]');
+        let total = 0;
+        rows.forEach((i) => { total += Number(i.value) || 0; });
+        if (rows.length === 0 || total !== 100) {
+          const errDlg = document.getElementById('activateErrorDialog');
+          const errTotal = document.getElementById('activateErrorTotal');
+          if (errTotal) errTotal.textContent = total + '%';
+          if (errDlg) errDlg.classList.add('open');
+          return;
+        }
+        const dlg = document.getElementById('activateDialog');
+        if (dlg) dlg.classList.add('open');
+      });
+
+      // Cancel is intercepted by the baseline cancel-confirmation dialog; the
+      // discard action defaults to pools.html when no explicit back URL is set.
+      window.__poolBackUrl = 'pools.html';
+    }
+
+    // Inject the label text into each fieldset's <legend> so the border
+    // gets properly notched around the floating label (Material outlined).
+    document.querySelectorAll('.field').forEach((field) => {
+      const fieldset = field.querySelector('fieldset');
+      const label = field.querySelector('label');
+      if (!fieldset || !label) return;
+      let legend = fieldset.querySelector('legend');
+      if (!legend) {
+        legend = document.createElement('legend');
+        fieldset.appendChild(legend);
+      }
+      legend.textContent = label.textContent.trim();
+    });
+
+    // Track value so consumers can still query `.has-value` if needed
+    document.querySelectorAll('.field input').forEach((input) => {
+      const field = input.closest('.field');
+      const sync = () => field.classList.toggle('has-value', input.value.length > 0);
+      input.addEventListener('input', sync);
+      sync();
+    });
+    // <select> always renders something (chosen option or placeholder),
+    // so keep its label floated at all times — otherwise the label text
+    // overlaps the visible option in the empty/default state.
+    document.querySelectorAll('.field select').forEach((select) => {
+      const field = select.closest('.field');
+      field.classList.add('has-value');
+    });
+
+    // ── Pool Owners: Add Owner flow ──────────────────────────
+    const OWNERS_DB = {
+      'MER-001': { name: 'Meridian Financial Ltd', ownership: 50, acct: 'ACC-MF-001', cpt: 'BC' },
+      'ATC-002': { name: 'Atlas Capital Partners', ownership: 30, acct: 'ACC-AT-002', cpt: 'CC' },
+      'GVH-003': { name: 'Green Valley Holdings', ownership: 20, acct: 'ACC-GV-003', cpt: 'PI' },
+    };
+
+    const ownersRows = document.getElementById('ownersRows');
+    const ownersHead = document.querySelector('.owners-head');
+    const totalValueEl = document.getElementById('ownersTotalValue');
+    const addOwnerOverlay = document.getElementById('addOwnerOverlay');
+    const btnAddOwner = document.getElementById('btnAddOwner');
+    const btnSearchOwner = document.getElementById('btnSearchOwner');
+    const btnCancelAddOwner = document.getElementById('btnCancelAddOwner');
+    const btnCloseAddOwner = document.getElementById('addOwnerClose');
+    const ownerSearchInput = document.getElementById('ownerSearchInput');
+    const ownerSearchError = document.getElementById('ownerSearchError');
+    const ownerField = document.getElementById('ownerField');
+    const ownerMatchChip = document.getElementById('ownerMatchChip');
+    const ownerMatchName = document.getElementById('ownerMatchName');
+    const ownerNoMatch = document.getElementById('ownerNoMatch');
+
+    function getOwnerMatch() {
+      const key = (ownerSearchInput?.value || '').trim().toUpperCase();
+      if (!key) return null;
+      return OWNERS_DB[key] ? { id: key, ...OWNERS_DB[key] } : null;
+    }
+    function updateOwnerFieldState() {
+      if (!ownerField || !ownerSearchInput) return;
+      const raw = ownerSearchInput.value;
+      const hasValue = raw.trim().length > 0;
+      ownerField.classList.toggle('has-value', raw.length > 0);
+      btnSearchOwner?.classList.remove('is-add', 'is-create');
+      ownerMatchChip?.classList.remove('show');
+      ownerNoMatch?.classList.remove('show');
+      ownerSearchError?.classList.remove('show');
+      if (!hasValue) return;
+      const match = getOwnerMatch();
+      if (match && ownerMatchChip && ownerMatchName) {
+        ownerMatchName.textContent = match.name;
+        ownerMatchChip.classList.add('show');
+        btnSearchOwner?.classList.add('is-add');
+      } else {
+        ownerNoMatch?.classList.add('show');
+        btnSearchOwner?.classList.add('is-create');
+      }
+    }
+
+    function refreshOwnersState() {
+      if (!ownersRows || !ownersHead) return;
+      const hasRows = ownersRows.children.length > 0;
+      ownersHead.classList.toggle('is-disabled', !hasRows);
+      let total = 0;
+      ownersRows.querySelectorAll('input[data-col="ownership"]').forEach((i) => {
+        total += Number(i.value) || 0;
+      });
+      if (totalValueEl) {
+        const numEl = totalValueEl.querySelector('.total-num');
+        if (numEl) numEl.textContent = total + '%';
+        totalValueEl.style.color = '';
+        totalValueEl.classList.toggle('is-complete', hasRows && total === 100);
+        totalValueEl.classList.toggle('is-invalid', hasRows && total !== 100);
+      }
+    }
+
+    function addOwnerRow(owner) {
+      const row = document.createElement('div');
+      row.className = 'owners-row';
+      const cpt = owner.cpt || 'BC';
+      row.innerHTML = `
+        <input type="text" aria-label="Owner name" value="${owner.name}" class="ro-cell" readonly tabindex="-1" />
+        <input type="text" aria-label="Unique ID" value="${owner.id}" class="ro-cell" readonly tabindex="-1" />
+        <input type="number" aria-label="Ownership percent" min="0" max="100" value="${owner.ownership}" data-col="ownership" />
+        <input type="text" aria-label="Accounting code" value="${owner.acct}" data-col="acct" />
+        <select aria-label="Credit bureau indicator" data-col="cpt">
+          <option value="BC"${cpt === 'BC' ? ' selected' : ''}>BC (Banking corporation)</option>
+          <option value="CC"${cpt === 'CC' ? ' selected' : ''}>CC (Debit card issuer)</option>
+          <option value="PI"${cpt === 'PI' ? ' selected' : ''}>PI (Institutional body)</option>
+          <option value="OTH"${cpt === 'OTH' ? ' selected' : ''}>OTH (Other)</option>
+        </select>
+        <button class="btn-delete-row" type="button" aria-label="Delete row">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 4h10M6 4V3a1 1 0 011-1h2a1 1 0 011 1v1M5 4l.5 9a1 1 0 001 1h3a1 1 0 001-1L11 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      `;
+      row.querySelector('.btn-delete-row').addEventListener('click', () => {
+        row.remove();
+        refreshOwnersState();
+      });
+      row.querySelector('input[data-col="ownership"]').addEventListener('input', refreshOwnersState);
+      ownersRows.appendChild(row);
+      refreshOwnersState();
+    }
+
+    let addOwnerFirstOpen = true;
+    function openAddOwnerModal() {
+      if (!addOwnerOverlay) return;
+      addOwnerOverlay.classList.add('open');
+      if (ownerSearchInput) {
+        if (addOwnerFirstOpen) {
+          ownerSearchInput.value = 'MER-001';
+          addOwnerFirstOpen = false;
+          updateOwnerFieldState();
+          setTimeout(() => { ownerSearchInput.focus(); ownerSearchInput.select(); }, 50);
+        } else {
+          ownerSearchInput.value = '';
+          if (ownerField) ownerField.classList.remove('has-value');
+          ownerMatchChip?.classList.remove('show');
+          ownerNoMatch?.classList.remove('show');
+          ownerSearchError?.classList.remove('show');
+          btnSearchOwner?.classList.remove('is-add', 'is-create');
+          setTimeout(() => ownerSearchInput.focus(), 50);
+        }
+      }
+    }
+    function closeAddOwnerModal() {
+      if (!addOwnerOverlay) return;
+      addOwnerOverlay.classList.remove('open');
+    }
+
+    function handleSearchOwner() {
+      const key = (ownerSearchInput?.value || '').trim().toUpperCase();
+      if (!key) return;
+      const match = OWNERS_DB[key];
+      const alreadyAdded = ownersRows && Array.from(
+        ownersRows.querySelectorAll('input[aria-label="Unique ID"]')
+      ).some((i) => i.value.toUpperCase() === key);
+      if (alreadyAdded) {
+        ownerNoMatch?.classList.remove('show');
+        ownerSearchError.textContent = 'This owner is already added to the pool.';
+        ownerSearchError.classList.add('show');
+        return;
+      }
+      if (match) {
+        addOwnerRow({ id: key, ...match });
+        closeAddOwnerModal();
+      } else {
+        openCreateOwnerModal(key);
+      }
+    }
+
+    // ── Create Owner modal ───────────────────────────────────
+    const createOwnerOverlay = document.getElementById('createOwnerOverlay');
+    const btnCreateOwnerClose = document.getElementById('createOwnerClose');
+    const btnCancelCreateOwner = document.getElementById('btnCancelCreateOwner');
+    const btnAddCreatedOwner = document.getElementById('btnAddCreatedOwner');
+    const createOwnerUniqueIdEl = document.getElementById('createOwnerUniqueId');
+    const coCompanyName = document.getElementById('coCompanyName');
+    const coLegalType = document.getElementById('coLegalType');
+    const coTaxNumber = document.getElementById('coTaxNumber');
+
+    // Simulated "legal-type lookup" — picking any legal type prefills the
+    // rest of the identity fields with a canned party profile. Accounting
+    // code is NOT an identity-party property, so it is not part of this
+    // template — it's filled later as an editable column in the owner table.
+    const LEGAL_TYPE_TEMPLATES = {
+      'Limited Liability Company (LLC)': { name: 'Green Valley Holdings', tax: '123456789' },
+      'Corporation':                     { name: 'Summit Ridge Corp.',    tax: '987654321' },
+      'Partnership':                     { name: 'Harbor & Lane LLP',     tax: '456123789' },
+      'Sole Proprietorship':             { name: 'J. Morgan Trading',     tax: '321654987' },
+      'Trust':                           { name: 'Evergreen Family Trust', tax: '741852963' },
+    };
+
+    function refreshCreateOwnerButton() {
+      if (!btnAddCreatedOwner) return;
+      const allFilled = [coCompanyName, coLegalType, coTaxNumber]
+        .every((el) => el && (el.value || '').trim().length > 0);
+      btnAddCreatedOwner.disabled = !allFilled;
+    }
+
+    function openCreateOwnerModal(uniqueId) {
+      closeAddOwnerModal();
+      if (!createOwnerOverlay) return;
+      if (createOwnerUniqueIdEl) createOwnerUniqueIdEl.textContent = uniqueId;
+      createOwnerOverlay.dataset.uniqueId = uniqueId;
+      [coCompanyName, coTaxNumber].forEach((el) => {
+        if (el) { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); }
+      });
+      if (coLegalType) { coLegalType.value = ''; coLegalType.dispatchEvent(new Event('change', { bubbles: true })); }
+      refreshCreateOwnerButton();
+      createOwnerOverlay.classList.add('open');
+      setTimeout(() => coLegalType?.focus(), 50);
+    }
+    function closeCreateOwnerModal() {
+      createOwnerOverlay?.classList.remove('open');
+    }
+    function submitCreateOwner() {
+      if (btnAddCreatedOwner?.disabled) return;
+      const uniqueId = createOwnerOverlay?.dataset.uniqueId || '';
+      const name = (coCompanyName?.value || '').trim();
+      // Accounting code starts empty — it's filled in the owner table column.
+      addOwnerRow({ id: uniqueId, name, ownership: 0, acct: '' });
+      closeCreateOwnerModal();
+    }
+
+    coLegalType?.addEventListener('change', () => {
+      const tpl = LEGAL_TYPE_TEMPLATES[coLegalType.value];
+      if (tpl) {
+        if (coCompanyName) { coCompanyName.value = tpl.name; coCompanyName.dispatchEvent(new Event('input', { bubbles: true })); }
+        if (coTaxNumber) { coTaxNumber.value = tpl.tax; coTaxNumber.dispatchEvent(new Event('input', { bubbles: true })); }
+      }
+      refreshCreateOwnerButton();
+    });
+    [coCompanyName, coTaxNumber].forEach((el) => {
+      el?.addEventListener('input', refreshCreateOwnerButton);
+    });
+
+    btnCreateOwnerClose?.addEventListener('click', closeCreateOwnerModal);
+    btnCancelCreateOwner?.addEventListener('click', closeCreateOwnerModal);
+    btnAddCreatedOwner?.addEventListener('click', submitCreateOwner);
+    createOwnerOverlay?.addEventListener('click', (e) => {
+      if (e.target === createOwnerOverlay) closeCreateOwnerModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && createOwnerOverlay?.classList.contains('open')) closeCreateOwnerModal();
+    });
+
+    btnAddOwner?.addEventListener('click', openAddOwnerModal);
+    btnCloseAddOwner?.addEventListener('click', closeAddOwnerModal);
+    btnCancelAddOwner?.addEventListener('click', closeAddOwnerModal);
+    btnSearchOwner?.addEventListener('click', handleSearchOwner);
+    ownerSearchInput?.addEventListener('input', updateOwnerFieldState);
+    ownerSearchInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleSearchOwner(); }
+    });
+    addOwnerOverlay?.addEventListener('click', (e) => {
+      if (e.target === addOwnerOverlay) closeAddOwnerModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && addOwnerOverlay?.classList.contains('open')) closeAddOwnerModal();
+    });
+
+    refreshOwnersState();
+  </script>
+
+  <!-- Baseline cancel-confirmation dialog (reusable) -->
+  <div class="cx-dialog-overlay" id="cancelDialog" role="dialog" aria-modal="true" aria-labelledby="cxDialogTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="cxDialogClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="cxDialogTitle">Discard changes?</h3>
+      <p class="cx-dialog-body">Any unsaved changes will be lost.</p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary" id="cxGoBack">Keep editing</button>
+        <button type="button" class="cx-btn cx-btn-danger-outline" id="cxDiscard">Discard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activate pool confirmation dialog (cx-dialog baseline) -->
+  <div class="cx-dialog-overlay" id="activateDialog" role="dialog" aria-modal="true" aria-labelledby="activateDialogTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="activateDialogClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="activateDialogTitle">Activate pool</h3>
+      <p class="cx-dialog-body">
+        <strong>Meridian 2024 Pool</strong> will be activated. Ownership details will be locked and cannot be changed after activation. <strong>This action is irreversible.</strong> Do you want to proceed?
+      </p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary-outline" id="activateDialogCancel">Cancel</button>
+        <button type="button" class="cx-btn cx-btn-success" id="activateDialogConfirm">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete pool confirmation dialog (cx-dialog baseline) -->
+  <div class="cx-dialog-overlay" id="deletePoolDialog" role="dialog" aria-modal="true" aria-labelledby="deletePoolDialogTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="deletePoolDialogClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="deletePoolDialogTitle">Delete pool?</h3>
+      <p class="cx-dialog-body">
+        <strong>Meridian 2024 Pool</strong> and all its data will be permanently deleted. This action is irreversible. Do you want to proceed?
+      </p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary-outline" id="deletePoolDialogCancel">Cancel</button>
+        <button type="button" class="cx-btn cx-btn-danger-outline" id="deletePoolDialogConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activate validation error dialog (cx-dialog baseline, blocking — OK only) -->
+  <div class="cx-dialog-overlay" id="activateErrorDialog" role="alertdialog" aria-modal="true" aria-labelledby="activateErrorTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="activateErrorClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="activateErrorTitle">Cannot activate pool</h3>
+      <p class="cx-dialog-body">
+        Total ownership is currently <strong id="activateErrorTotal">0%</strong>. All owners must be defined and total ownership must equal exactly <strong>100%</strong> before the pool can be activated.
+      </p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary" id="activateErrorOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Default pool change confirmation dialog (cx-dialog baseline) -->
+  <div class="cx-dialog-overlay" id="defaultPoolDialog" role="dialog" aria-modal="true" aria-labelledby="defaultPoolTitle">
+    <div class="cx-dialog">
+      <button class="cx-dialog-close" id="defaultPoolClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="cx-dialog-title" id="defaultPoolTitle">Change default pool?</h3>
+      <p class="cx-dialog-body">
+        New facilities will be automatically assigned to <strong id="defaultPoolName">this pool</strong> from now on. This will replace the current default pool setting. Do you want to proceed?
+      </p>
+      <div class="cx-dialog-actions">
+        <button type="button" class="cx-btn cx-btn-primary-outline" id="defaultPoolCancel">Cancel</button>
+        <button type="button" class="cx-btn cx-btn-primary" id="defaultPoolConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel-confirmation wiring (runs after the dialog markup above exists) -->
+  <script>
+    (function initCancelDialog() {
+      const overlay = document.getElementById('cancelDialog');
+      const backBtn = document.getElementById('backBtn');
+      const btnGoBack = document.getElementById('cxGoBack');
+      const btnDiscard = document.getElementById('cxDiscard');
+      const btnClose = document.getElementById('cxDialogClose');
+      if (!overlay || !backBtn) return;
+
+      backBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        overlay.classList.add('open');
+      }, true);
+
+      const close = () => overlay.classList.remove('open');
+      btnGoBack?.addEventListener('click', close);
+      btnClose?.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+
+      btnDiscard?.addEventListener('click', () => {
+        const backUrl = (window.__poolBackUrl) || 'pools.html';
+        location.href = backUrl;
+      });
+    })();
+
+    // ── Activate pool dialog wiring (cx-dialog baseline) ────────
+    (function initActivateDialog() {
+      const overlay = document.getElementById('activateDialog');
+      if (!overlay) return;
+      const btnClose = document.getElementById('activateDialogClose');
+      const btnCancel = document.getElementById('activateDialogCancel');
+      const btnConfirm = document.getElementById('activateDialogConfirm');
+      const close = () => overlay.classList.remove('open');
+      btnClose?.addEventListener('click', close);
+      btnCancel?.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+      btnConfirm?.addEventListener('click', () => {
+        const isDefault = document.getElementById('defaultPoolToggle')?.checked;
+        try { sessionStorage.setItem('poolIsDefault', isDefault ? '1' : '0'); } catch (e) {}
+        location.href = 'pool-active.html';
+      });
+    })();
+
+    // ── Default pool change confirmation wiring ──────────────
+    // Guards the Save action: when the "Default pool" toggle is on, Save must
+    // first confirm the default-pool change. Exposed on window so the Save
+    // handlers (registered in the earlier script block) can call it.
+    (function initDefaultPoolDialog() {
+      const overlay = document.getElementById('defaultPoolDialog');
+      if (!overlay) { window.__guardDefaultPool = (proceed) => proceed(); return; }
+      const btnClose = document.getElementById('defaultPoolClose');
+      const btnCancel = document.getElementById('defaultPoolCancel');
+      const btnConfirm = document.getElementById('defaultPoolConfirm');
+      const nameEl = document.getElementById('defaultPoolName');
+      const close = () => overlay.classList.remove('open');
+      let pendingProceed = null;
+      const dismiss = () => { pendingProceed = null; close(); };
+
+      window.__guardDefaultPool = function (proceed) {
+        const toggle = document.getElementById('defaultPoolToggle');
+        if (!toggle || !toggle.checked) { proceed(); return; }
+        const poolName = (document.getElementById('pool-name')?.value || '').trim()
+          || 'Meridian Capital 2025 Pool';
+        if (nameEl) nameEl.textContent = poolName;
+        pendingProceed = proceed;
+        overlay.classList.add('open');
+      };
+
+      btnClose?.addEventListener('click', dismiss);
+      btnCancel?.addEventListener('click', dismiss);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) dismiss();
+      });
+      btnConfirm?.addEventListener('click', () => {
+        const fn = pendingProceed;
+        pendingProceed = null;
+        close();
+        if (fn) fn();
+      });
+    })();
+
+    // ── Activate validation error dialog wiring (blocking — OK only) ──
+    (function initActivateErrorDialog() {
+      const overlay = document.getElementById('activateErrorDialog');
+      if (!overlay) return;
+      const btnClose = document.getElementById('activateErrorClose');
+      const btnOk = document.getElementById('activateErrorOk');
+      const close = () => overlay.classList.remove('open');
+      btnClose?.addEventListener('click', close);
+      btnOk?.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+    })();
+
+    // ── Delete pool dialog wiring (cx-dialog baseline) ────────
+    (function initDeletePoolDialog() {
+      const overlay = document.getElementById('deletePoolDialog');
+      const trigger = document.getElementById('deletePoolBtn');
+      if (!overlay || !trigger) return;
+      const btnClose = document.getElementById('deletePoolDialogClose');
+      const btnCancel = document.getElementById('deletePoolDialogCancel');
+      const btnConfirm = document.getElementById('deletePoolDialogConfirm');
+      const close = () => overlay.classList.remove('open');
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        overlay.classList.add('open');
+      });
+      btnClose?.addEventListener('click', close);
+      btnCancel?.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+      btnConfirm?.addEventListener('click', () => { location.href = 'pools.html'; });
+    })();
+  </script>
+
+</body>
+</html>
